@@ -255,6 +255,16 @@
       border-color: #ef4444;
     }
 
+    .fila-navegacion {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .fila-navegacion button {
+      margin-top: 0;
+    }
+
     button {
       width: 100%;
       padding: 18px 24px;
@@ -266,11 +276,16 @@
       border: 1px solid var(--primary);
       background: var(--primary);
       color: #fff;
-      transition: background 0.15s;
+      transition: background 0.15s, opacity 0.15s;
     }
 
-    button:hover {
+    button:hover:not(:disabled) {
       background: var(--primary-hover);
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
     }
 
     button.secundario {
@@ -279,8 +294,14 @@
       border-color: #9ca3af;
     }
 
-    button.secundario:hover {
+    button.secundario:hover:not(:disabled) {
       background: #f9fafb;
+    }
+
+    button.btn-flecha {
+      flex: 1;
+      padding: 16px 14px;
+      font-size: 23px;
     }
 
     .feedback {
@@ -299,6 +320,17 @@
     .feedback.ko-box {
       background: var(--ko-bg);
       color: var(--ko);
+    }
+
+    .aviso-revision {
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 700;
+      color: #78350f;
+      background: var(--warn-bg);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
     }
 
     .lista-final {
@@ -323,6 +355,7 @@
       .opcion { font-size: 25px; padding: 16px; }
       .tarjeta, .barra-archivo { padding: 18px; }
       button { font-size: 25px; padding: 18px 16px; }
+      button.btn-flecha { font-size: 21px; padding: 15px 10px; }
     }
   </style>
 </head>
@@ -371,12 +404,13 @@
     let todasLasPreguntas = [];
     let rondaActual = 1;
     let colaRonda = [];
+    let historialRonda = []; // { pregunta, respondida, elegida, repasar }
+    let indiceHistorial = -1;
     let siguienteRondaCola = [];
     let preguntasSegundaRonda = [];
     let acertadasFinal = [];
     let totalCorrectas = 0;
     let totalFallidas = 0;
-    let respondidaActual = false;
     let descargaRealizada = false;
 
     function procesarTextoCargado(texto, origen) {
@@ -495,6 +529,8 @@
     function iniciarJuego() {
       rondaActual = 1;
       colaRonda = prepararRonda(todasLasPreguntas);
+      historialRonda = [];
+      indiceHistorial = -1;
       siguienteRondaCola = [];
       preguntasSegundaRonda = [];
       acertadasFinal = [];
@@ -503,14 +539,19 @@
       descargaRealizada = false;
 
       document.getElementById("marcador").style.display = "grid";
-      mostrarSiguientePregunta();
+      cargarSiguienteEnHistorial();
+    }
+
+    function contarPendientesRonda() {
+      const noRespondidaEnHistorial = historialRonda.some(item => !item.respondida) ? 1 : 0;
+      return colaRonda.length + noRespondidaEnHistorial;
     }
 
     function actualizarMarcador() {
       document.getElementById("numRonda").textContent = rondaActual;
       document.getElementById("cntCorrectas").textContent = totalCorrectas;
       document.getElementById("cntFallidas").textContent = totalFallidas;
-      document.getElementById("cntRestantes").textContent = colaRonda.length;
+      document.getElementById("cntRestantes").textContent = contarPendientesRonda();
     }
 
     function encolarSiguienteRonda(pregunta, motivo) {
@@ -527,66 +568,160 @@
       }
     }
 
-    function actualizarEstiloRepaso() {
-      const chk = document.getElementById("chkRepasar");
-      const lbl = document.getElementById("lblRepasar");
-      if (chk && lbl) {
-        lbl.classList.toggle("activa", chk.checked);
+    function quitarDeSiguienteRondaSiSoloMarcada(preguntaId) {
+      const idxSeg = preguntasSegundaRonda.findIndex(item => item.id === preguntaId);
+      if (idxSeg !== -1 && preguntasSegundaRonda[idxSeg].motivo === "Marcada para repasar") {
+        preguntasSegundaRonda.splice(idxSeg, 1);
+        const idxCola = siguienteRondaCola.findIndex(item => item.id === preguntaId);
+        if (idxCola !== -1) siguienteRondaCola.splice(idxCola, 1);
       }
     }
 
-    function mostrarSiguientePregunta() {
-      actualizarMarcador();
-      respondidaActual = false;
+    function alCambiarCheckboxRepaso() {
+      const chk = document.getElementById("chkRepasar");
+      const lbl = document.getElementById("lblRepasar");
+      const registro = historialRonda[indiceHistorial];
+      if (!chk || !lbl || !registro) return;
 
+      lbl.classList.toggle("activa", chk.checked);
+      registro.repasar = chk.checked;
+
+      // Si ya fue respondida y estamos revisando, actualizamos si va o no a la siguiente ronda
+      if (registro.respondida) {
+        const p = registro.pregunta;
+        const acerto = registro.elegida === p.correcta;
+        if (chk.checked) {
+          encolarSiguienteRonda(p, acerto ? "Marcada para repasar" : "Fallida + Marcada");
+        } else if (acerto) {
+          quitarDeSiguienteRondaSiSoloMarcada(p.id);
+        }
+        renderizarPreguntaActual();
+      }
+    }
+
+    function cargarSiguienteEnHistorial() {
       if (colaRonda.length === 0) {
         if (siguienteRondaCola.length > 0) {
           rondaActual++;
           colaRonda = prepararRonda(siguienteRondaCola);
           siguienteRondaCola = [];
-          actualizarMarcador();
+          historialRonda = [];
+          indiceHistorial = -1;
         } else {
           mostrarResumenFinal();
           return;
         }
       }
 
-      const p = colaRonda[0];
+      const siguiente = colaRonda.shift();
+      historialRonda.push({
+        pregunta: siguiente,
+        respondida: false,
+        elegida: null,
+        repasar: false
+      });
+      indiceHistorial = historialRonda.length - 1;
+      renderizarPreguntaActual();
+    }
+
+    function irAnterior() {
+      if (indiceHistorial > 0) {
+        indiceHistorial--;
+        renderizarPreguntaActual();
+      }
+    }
+
+    function irSiguiente() {
+      const actual = historialRonda[indiceHistorial];
+      if (!actual) return;
+
+      if (indiceHistorial < historialRonda.length - 1) {
+        indiceHistorial++;
+        renderizarPreguntaActual();
+      } else if (actual.respondida) {
+        cargarSiguienteEnHistorial();
+      }
+    }
+
+    function renderizarPreguntaActual() {
+      actualizarMarcador();
+      const registro = historialRonda[indiceHistorial];
+      if (!registro) return;
+
+      const p = registro.pregunta;
       const zona = document.getElementById("zonaTest");
+      const pendientes = contarPendientesRonda();
+      const esRevision = indiceHistorial < historialRonda.length - 1;
 
       let opcionesHtml = "";
       p.opciones.forEach((op, j) => {
+        let claseExtra = "";
+        let checkedAttr = "";
+        let disabledAttr = "";
+
+        if (registro.respondida) {
+          disabledAttr = "disabled";
+          if (j === registro.elegida) checkedAttr = "checked";
+          if (j === p.correcta) {
+            claseExtra = "es-correcta";
+          } else if (j === registro.elegida && registro.elegida !== p.correcta) {
+            claseExtra = "es-incorrecta";
+          }
+        }
+
         opcionesHtml += `
-          <label class="opcion" data-idx="${j}">
-            <input type="radio" name="opcionActual" value="${j}">
+          <label class="opcion ${claseExtra}" data-idx="${j}">
+            <input type="radio" name="opcionActual" value="${j}" ${checkedAttr} ${disabledAttr}>
             <span><strong>${j + 1}.</strong> ${op}</span>
           </label>
         `;
       });
 
+      let feedbackHtml = "";
+      if (registro.respondida) {
+        if (registro.elegida === p.correcta) {
+          const extraRepaso = registro.repasar
+            ? ` · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`
+            : "";
+          feedbackHtml = `<div class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}</div>`;
+        } else {
+          feedbackHtml = `<div class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong></div>`;
+        }
+      }
+
+      const deshabilitarAnterior = indiceHistorial <= 0 ? "disabled" : "";
+      const deshabilitarSiguiente = !registro.respondida ? "disabled" : "";
+      const etiquetaRevision = esRevision
+        ? `<div><span class="aviso-revision">Revisando pregunta ${indiceHistorial + 1} de ${historialRonda.length}</span></div>`
+        : "";
+
       zona.innerHTML = `
         <div class="tarjeta">
           <div class="cabecera-tarjeta">
-            <span class="meta">Ronda ${rondaActual} · ${colaRonda.length} pendientes</span>
-            <label class="etiqueta-repaso" id="lblRepasar" title="Repetir en la siguiente ronda aunque la aciertes">
-              <input type="checkbox" id="chkRepasar" onchange="actualizarEstiloRepaso()">
+            <span class="meta">Ronda ${rondaActual} · ${pendientes} pendientes</span>
+            <label class="etiqueta-repaso ${registro.repasar ? "activa" : ""}" id="lblRepasar" title="Repetir en la siguiente ronda aunque la aciertes">
+              <input type="checkbox" id="chkRepasar" ${registro.repasar ? "checked" : ""} onchange="alCambiarCheckboxRepaso()">
               <span>Repasar en 2.ª ronda</span>
             </label>
           </div>
+          ${etiquetaRevision}
           <p class="enunciado"><strong>${p.enunciado}</strong></p>
           <div id="listaOpciones">${opcionesHtml}</div>
-          <button id="btnResponder" onclick="responderPregunta()">Responder</button>
-          <button id="btnSiguiente" onclick="avanzarPregunta()" style="display:none;">Siguiente</button>
-          <div id="feedback"></div>
+          ${!registro.respondida ? `<button id="btnResponder" onclick="responderPregunta()">Responder</button>` : ""}
+          <div class="fila-navegacion">
+            <button type="button" class="secundario btn-flecha" onclick="irAnterior()" ${deshabilitarAnterior}>← Anterior</button>
+            <button type="button" class="btn-flecha" onclick="irSiguiente()" ${deshabilitarSiguiente}>Siguiente →</button>
+          </div>
+          <div id="feedback">${feedbackHtml}</div>
         </div>
       `;
     }
 
     function responderPregunta() {
-      if (respondidaActual) return;
+      const registro = historialRonda[indiceHistorial];
+      if (!registro || registro.respondida) return;
 
       const marcada = document.querySelector('input[name="opcionActual"]:checked');
-      const chkRepasar = document.getElementById("chkRepasar");
       const fb = document.getElementById("feedback");
 
       if (!marcada) {
@@ -595,51 +730,25 @@
         return;
       }
 
-      respondidaActual = true;
-      const p = colaRonda.shift();
+      const p = registro.pregunta;
       const elegida = Number(marcada.value);
-      const quiereRepasar = chkRepasar ? chkRepasar.checked : false;
-
-      document.querySelectorAll('input[name="opcionActual"]').forEach(r => r.disabled = true);
-      if (chkRepasar) chkRepasar.disabled = true;
-
-      const etiquetas = document.querySelectorAll("#listaOpciones .opcion");
-      etiquetas.forEach(lbl => {
-        const idx = Number(lbl.dataset.idx);
-        if (idx === p.correcta) {
-          lbl.classList.add("es-correcta");
-        } else if (idx === elegida && elegida !== p.correcta) {
-          lbl.classList.add("es-incorrecta");
-        }
-      });
+      registro.respondida = true;
+      registro.elegida = elegida;
 
       if (elegida === p.correcta) {
         totalCorrectas++;
         if (!acertadasFinal.some(item => item.id === p.id)) {
           acertadasFinal.push(p);
         }
-        if (quiereRepasar) {
+        if (registro.repasar) {
           encolarSiguienteRonda(p, "Marcada para repasar");
-          fb.className = "feedback ok-box";
-          fb.innerHTML = `<strong>✔ Correcto</strong> · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`;
-        } else {
-          fb.className = "feedback ok-box";
-          fb.innerHTML = `<strong>✔ Correcto</strong>`;
         }
       } else {
         totalFallidas++;
-        encolarSiguienteRonda(p, quiereRepasar ? "Fallida + Marcada" : "Fallida");
-        fb.className = "feedback ko-box";
-        fb.innerHTML = `<strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong>`;
+        encolarSiguienteRonda(p, registro.repasar ? "Fallida + Marcada" : "Fallida");
       }
 
-      actualizarMarcador();
-      document.getElementById("btnResponder").style.display = "none";
-      document.getElementById("btnSiguiente").style.display = "inline-block";
-    }
-
-    function avanzarPregunta() {
-      mostrarSiguientePregunta();
+      renderizarPreguntaActual();
     }
 
     function generarTextoSegundaRonda() {
