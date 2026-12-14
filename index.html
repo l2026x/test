@@ -305,7 +305,7 @@
     }
 
     .feedback {
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 18px;
       border-radius: 12px;
       font-size: 25px;
@@ -404,7 +404,7 @@
     let todasLasPreguntas = [];
     let rondaActual = 1;
     let colaRonda = [];
-    let historialRonda = []; // { pregunta, respondida, elegida, repasar }
+    let historialRonda = [];
     let indiceHistorial = -1;
     let siguienteRondaCola = [];
     let preguntasSegundaRonda = [];
@@ -586,7 +586,6 @@
       lbl.classList.toggle("activa", chk.checked);
       registro.repasar = chk.checked;
 
-      // Si ya fue respondida y estamos revisando, actualizamos si va o no a la siguiente ronda
       if (registro.respondida) {
         const p = registro.pregunta;
         const acerto = registro.elegida === p.correcta;
@@ -677,16 +676,19 @@
         `;
       });
 
-      let feedbackHtml = "";
-      if (registro.respondida) {
-        if (registro.elegida === p.correcta) {
-          const extraRepaso = registro.repasar
-            ? ` · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`
-            : "";
-          feedbackHtml = `<div class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}</div>`;
-        } else {
-          feedbackHtml = `<div class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong></div>`;
-        }
+      let bloqueAccionOResultado = "";
+      if (!registro.respondida) {
+        bloqueAccionOResultado = `
+          <button id="btnResponder" onclick="responderPregunta()">Responder</button>
+          <div id="feedback"></div>
+        `;
+      } else if (registro.elegida === p.correcta) {
+        const extraRepaso = registro.repasar
+          ? ` · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`
+          : "";
+        bloqueAccionOResultado = `<div id="feedback" class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}</div>`;
+      } else {
+        bloqueAccionOResultado = `<div id="feedback" class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong></div>`;
       }
 
       const deshabilitarAnterior = indiceHistorial <= 0 ? "disabled" : "";
@@ -707,12 +709,11 @@
           ${etiquetaRevision}
           <p class="enunciado"><strong>${p.enunciado}</strong></p>
           <div id="listaOpciones">${opcionesHtml}</div>
-          ${!registro.respondida ? `<button id="btnResponder" onclick="responderPregunta()">Responder</button>` : ""}
+          ${bloqueAccionOResultado}
           <div class="fila-navegacion">
             <button type="button" class="secundario btn-flecha" onclick="irAnterior()" ${deshabilitarAnterior}>← Anterior</button>
             <button type="button" class="btn-flecha" onclick="irSiguiente()" ${deshabilitarSiguiente}>Siguiente →</button>
           </div>
-          <div id="feedback">${feedbackHtml}</div>
         </div>
       `;
     }
@@ -725,8 +726,10 @@
       const fb = document.getElementById("feedback");
 
       if (!marcada) {
-        fb.className = "feedback ko-box";
-        fb.innerHTML = `Selecciona una opción antes de responder.`;
+        if (fb) {
+          fb.className = "feedback ko-box";
+          fb.innerHTML = `Selecciona una opción antes de responder.`;
+        }
         return;
       }
 
