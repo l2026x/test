@@ -17,6 +17,8 @@
       --ok-bg: #dcfce7;
       --ko: #b91c1c;
       --ko-bg: #fee2e2;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
       --radius: 14px;
     }
 
@@ -146,6 +148,7 @@
 
     .ok { color: var(--ok); font-weight: 700; }
     .ko { color: var(--ko); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
 
     .tarjeta {
       background: var(--card);
@@ -206,6 +209,28 @@
     .opcion.es-incorrecta {
       background: var(--ko-bg);
       border-color: #ef4444;
+    }
+
+    .caja-repaso {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      margin: 18px 0 6px;
+      border: 2px solid #fcd34d;
+      background: var(--warn-bg);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 23px;
+      line-height: 1.4;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    .caja-repaso input[type="checkbox"] {
+      margin-top: 6px;
+      transform: scale(1.65);
+      flex-shrink: 0;
     }
 
     button {
@@ -272,6 +297,7 @@
       h1 { font-size: 34px; }
       .enunciado { font-size: 28px; }
       .opcion { font-size: 25px; padding: 16px; }
+      .caja-repaso { font-size: 22px; padding: 15px; }
       .tarjeta, .barra-archivo { padding: 18px; }
       button { font-size: 25px; padding: 18px 16px; }
     }
@@ -322,11 +348,13 @@
     let todasLasPreguntas = [];
     let rondaActual = 1;
     let colaRonda = [];
-    let fallidasEstaRonda = [];
+    let siguienteRondaCola = [];
+    let preguntasSegundaRonda = []; // Preguntas que pasaron a la 2.ª ronda (por fallo o por marca)
     let acertadasFinal = [];
     let totalCorrectas = 0;
     let totalFallidas = 0;
     let respondidaActual = false;
+    let descargaRealizada = false;
 
     function procesarTextoCargado(texto, origen) {
       const etiqueta = document.getElementById("nombreArchivo");
@@ -444,10 +472,12 @@
     function iniciarJuego() {
       rondaActual = 1;
       colaRonda = prepararRonda(todasLasPreguntas);
-      fallidasEstaRonda = [];
+      siguienteRondaCola = [];
+      preguntasSegundaRonda = [];
       acertadasFinal = [];
       totalCorrectas = 0;
       totalFallidas = 0;
+      descargaRealizada = false;
 
       document.getElementById("marcador").style.display = "grid";
       mostrarSiguientePregunta();
@@ -460,15 +490,30 @@
       document.getElementById("cntRestantes").textContent = colaRonda.length;
     }
 
+    function encolarSiguienteRonda(pregunta, motivo) {
+      if (!siguienteRondaCola.some(item => item.id === pregunta.id)) {
+        siguienteRondaCola.push(pregunta);
+      }
+      // Si se termina la ronda 1 y va a entrar a la ronda 2, lo registramos
+      if (rondaActual === 1) {
+        const existente = preguntasSegundaRonda.find(item => item.id === pregunta.id);
+        if (!existente) {
+          preguntasSegundaRonda.push({ ...pregunta, motivo });
+        } else if (motivo === "Fallida" && existente.motivo !== "Fallida") {
+          existente.motivo = "Fallida + Marcada";
+        }
+      }
+    }
+
     function mostrarSiguientePregunta() {
       actualizarMarcador();
       respondidaActual = false;
 
       if (colaRonda.length === 0) {
-        if (fallidasEstaRonda.length > 0) {
+        if (siguienteRondaCola.length > 0) {
           rondaActual++;
-          colaRonda = prepararRonda(fallidasEstaRonda);
-          fallidasEstaRonda = [];
+          colaRonda = prepararRonda(siguienteRondaCola);
+          siguienteRondaCola = [];
           actualizarMarcador();
         } else {
           mostrarResumenFinal();
@@ -494,6 +539,10 @@
           <span class="meta">Ronda ${rondaActual} · ${colaRonda.length} pendientes</span>
           <p class="enunciado"><strong>${p.enunciado}</strong></p>
           <div id="listaOpciones">${opcionesHtml}</div>
+          <label class="caja-repaso">
+            <input type="checkbox" id="chkRepasar">
+            <span>Repasar en la siguiente ronda (aunque la acierte)</span>
+          </label>
           <button id="btnResponder" onclick="responderPregunta()">Responder</button>
           <button id="btnSiguiente" onclick="avanzarPregunta()" style="display:none;">Siguiente</button>
           <div id="feedback"></div>
@@ -505,6 +554,7 @@
       if (respondidaActual) return;
 
       const marcada = document.querySelector('input[name="opcionActual"]:checked');
+      const chkRepasar = document.getElementById("chkRepasar");
       const fb = document.getElementById("feedback");
 
       if (!marcada) {
@@ -516,8 +566,10 @@
       respondidaActual = true;
       const p = colaRonda.shift();
       const elegida = Number(marcada.value);
+      const quiereRepasar = chkRepasar ? chkRepasar.checked : false;
 
       document.querySelectorAll('input[name="opcionActual"]').forEach(r => r.disabled = true);
+      if (chkRepasar) chkRepasar.disabled = true;
 
       const etiquetas = document.querySelectorAll("#listaOpciones .opcion");
       etiquetas.forEach(lbl => {
@@ -534,11 +586,17 @@
         if (!acertadasFinal.some(item => item.id === p.id)) {
           acertadasFinal.push(p);
         }
-        fb.className = "feedback ok-box";
-        fb.innerHTML = `<strong>✔ Correcto</strong>`;
+        if (quiereRepasar) {
+          encolarSiguienteRonda(p, "Marcada para repasar");
+          fb.className = "feedback ok-box";
+          fb.innerHTML = `<strong>✔ Correcto</strong> · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`;
+        } else {
+          fb.className = "feedback ok-box";
+          fb.innerHTML = `<strong>✔ Correcto</strong>`;
+        }
       } else {
         totalFallidas++;
-        fallidasEstaRonda.push(p);
+        encolarSiguienteRonda(p, quiereRepasar ? "Fallida + Marcada" : "Fallida");
         fb.className = "feedback ko-box";
         fb.innerHTML = `<strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong>`;
       }
@@ -552,9 +610,58 @@
       mostrarSiguientePregunta();
     }
 
+    function generarTextoSegundaRonda() {
+      const fecha = new Date().toLocaleString("es-ES");
+      let lineas = [
+        "PREGUNTAS CONTESTADAS EN LA SEGUNDA RONDA",
+        `Fecha: ${fecha}`,
+        `Total en 2.ª ronda: ${preguntasSegundaRonda.length}`,
+        "==========================================",
+        ""
+      ];
+
+      if (preguntasSegundaRonda.length === 0) {
+        lineas.push("No hubo preguntas en la segunda ronda (acertaste todas en la primera y no marcaste ninguna).");
+      } else {
+        preguntasSegundaRonda.forEach((p, idx) => {
+          const respuestaCorrecta = p.opciones[p.correcta];
+          lineas.push(`${idx + 1}. ${p.enunciado}`);
+          lineas.push(`   Respuesta correcta: ${respuestaCorrecta}`);
+          if (p.motivo) {
+            lineas.push(`   Motivo: ${p.motivo}`);
+          }
+          lineas.push("");
+        });
+      }
+
+      return lineas.join("\n");
+    }
+
+    function descargarTxtSegundaRonda() {
+      const contenido = generarTextoSegundaRonda();
+      const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = "preguntas-segunda-ronda.txt";
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
     function mostrarResumenFinal() {
       document.getElementById("cntRestantes").textContent = "0";
       const zona = document.getElementById("zonaTest");
+
+      if (!descargaRealizada) {
+        descargaRealizada = true;
+        descargarTxtSegundaRonda();
+      }
+
+      let itemsSegunda = preguntasSegundaRonda.length > 0
+        ? preguntasSegundaRonda.map(p => `<li><strong>${p.enunciado}</strong> — ${p.opciones[p.correcta]} <em>(${p.motivo})</em></li>`).join("")
+        : `<li>Ninguna pregunta pasó a la segunda ronda.</li>`;
 
       let itemsCorrectos = acertadasFinal
         .map(p => `<li><strong>${p.enunciado}</strong> — ${p.opciones[p.correcta]}</li>`)
@@ -567,9 +674,17 @@
             Correctas: <span class="ok">${totalCorrectas}</span> ·
             Fallidas: <span class="ko">${totalFallidas}</span>
           </p>
+          <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a;">
+            Se ha generado el archivo <strong>preguntas-segunda-ronda.txt</strong> con las preguntas de la segunda ronda.
+          </p>
+          <button type="button" class="secundario" onclick="descargarTxtSegundaRonda()">Descargar preguntas-segunda-ronda.txt</button>
+
+          <h3 style="font-size:26px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
+          <ul class="lista-final">${itemsSegunda}</ul>
+
           <h3 style="font-size:26px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
           <ul class="lista-final">${itemsCorrectos}</ul>
-          <button onclick="iniciarJuego()">Repetir test desde el principio</button>
+          <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
         </div>
       `;
     }
