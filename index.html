@@ -306,10 +306,15 @@
 
     .feedback {
       margin-top: 16px;
-      padding: 18px;
+      padding: 18px 24px;
       border-radius: 12px;
       font-size: 25px;
       line-height: 1.45;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .feedback.ok-box {
@@ -356,6 +361,7 @@
       .tarjeta, .barra-archivo { padding: 18px; }
       button { font-size: 25px; padding: 18px 16px; }
       button.btn-flecha { font-size: 21px; padding: 15px 10px; }
+      .feedback { font-size: 23px; padding: 16px 18px; }
     }
   </style>
 </head>
@@ -676,19 +682,16 @@
         `;
       });
 
-      let bloqueAccionOResultado = "";
+      let huecoResponder = "";
       if (!registro.respondida) {
-        bloqueAccionOResultado = `
-          <button id="btnResponder" onclick="responderPregunta()">Responder</button>
-          <div id="feedback"></div>
-        `;
+        huecoResponder = `<button id="btnResponder" onclick="responderPregunta()">Responder</button>`;
       } else if (registro.elegida === p.correcta) {
         const extraRepaso = registro.repasar
           ? ` · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`
           : "";
-        bloqueAccionOResultado = `<div id="feedback" class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}</div>`;
+        huecoResponder = `<div class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}</div>`;
       } else {
-        bloqueAccionOResultado = `<div id="feedback" class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong></div>`;
+        huecoResponder = `<div class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong></div>`;
       }
 
       const deshabilitarAnterior = indiceHistorial <= 0 ? "disabled" : "";
@@ -709,7 +712,8 @@
           ${etiquetaRevision}
           <p class="enunciado"><strong>${p.enunciado}</strong></p>
           <div id="listaOpciones">${opcionesHtml}</div>
-          ${bloqueAccionOResultado}
+          ${huecoResponder}
+          <div id="avisoSinSeleccion"></div>
           <div class="fila-navegacion">
             <button type="button" class="secundario btn-flecha" onclick="irAnterior()" ${deshabilitarAnterior}>← Anterior</button>
             <button type="button" class="btn-flecha" onclick="irSiguiente()" ${deshabilitarSiguiente}>Siguiente →</button>
@@ -723,12 +727,11 @@
       if (!registro || registro.respondida) return;
 
       const marcada = document.querySelector('input[name="opcionActual"]:checked');
-      const fb = document.getElementById("feedback");
+      const aviso = document.getElementById("avisoSinSeleccion");
 
       if (!marcada) {
-        if (fb) {
-          fb.className = "feedback ko-box";
-          fb.innerHTML = `Selecciona una opción antes de responder.`;
+        if (aviso) {
+          aviso.innerHTML = `<div class="feedback ko-box">Selecciona una opción antes de responder.</div>`;
         }
         return;
       }
