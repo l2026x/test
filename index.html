@@ -2,37 +2,303 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Test por Rondas (JS)</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
-    .barra-archivo { padding: 16px; border: 1px solid #ddd; border-radius: 8px; background: #fafafa; margin-bottom: 20px; }
-    .marcador { display: flex; flex-wrap: wrap; gap: 20px; padding: 12px 16px; border-radius: 8px; background: #f3f4f6; margin-bottom: 20px; font-weight: bold; }
-    .ok { color: #15803d; font-weight: bold; }
-    .ko { color: #b91c1c; font-weight: bold; }
-    .tarjeta { border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 16px; }
-    .meta { font-size: 13px; color: #666; margin-bottom: 8px; }
-    .opcion { display: block; margin: 8px 0; cursor: pointer; }
-    button { padding: 10px 18px; font-size: 15px; cursor: pointer; margin-top: 10px; margin-right: 8px; }
-    .lista-final { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px 24px; }
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ko: #b91c1c;
+      --ko-bg: #fee2e2;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+      line-height: 1.55;
+    }
+
+    .cabecera {
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitulo {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .barra-archivo {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .fila-archivo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    input[type="file"] {
+      font-size: 0.92rem;
+      max-width: 100%;
+    }
+
+    #nombreArchivo {
+      display: block;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    details {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--primary);
+      user-select: none;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      margin-top: 10px;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem;
+      background: #fafafa;
+      resize: vertical;
+    }
+
+    .marcador {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-valor {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .ok { color: var(--ok); font-weight: 700; }
+    .ko { color: var(--ko); font-weight: 700; }
+
+    .tarjeta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .meta {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .enunciado {
+      font-size: 1.1rem;
+      margin: 0 0 16px;
+    }
+
+    .opcion {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      margin: 8px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opcion:hover {
+      background: #f9fafb;
+      border-color: #cbd5e1;
+    }
+
+    .opcion input[type="radio"] {
+      margin-top: 3px;
+      transform: scale(1.15);
+      flex-shrink: 0;
+    }
+
+    .opcion.es-correcta {
+      background: var(--ok-bg);
+      border-color: #86efac;
+    }
+
+    .opcion.es-incorrecta {
+      background: var(--ko-bg);
+      border-color: #fca5a5;
+    }
+
+    button {
+      padding: 11px 20px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 12px;
+      margin-right: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #fff;
+      transition: background 0.15s;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    button.secundario {
+      background: #fff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    button.secundario:hover {
+      background: #f9fafb;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .feedback.ok-box {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .feedback.ko-box {
+      background: var(--ko-bg);
+      color: var(--ko);
+    }
+
+    .lista-final {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px 16px 34px;
+      margin: 12px 0 18px;
+    }
+
+    .lista-final li {
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 48px; }
+      h1 { font-size: 1.4rem; }
+      .tarjeta, .barra-archivo { padding: 16px; }
+      button { width: 100%; margin-right: 0; }
+    }
   </style>
 </head>
 <body>
-  <h1>Test de Preguntas (Una a Una)</h1>
+  <header class="cabecera">
+    <h1>Test de Preguntas (Una a Una)</h1>
+    <p class="subtitulo">Repasa por rondas hasta acertar todas las preguntas.</p>
+  </header>
 
-  <div class="barra-archivo">
-    <label for="archivoTest"><strong>Selecciona tu archivo (.txt):</strong></label><br /><br />
-    <input type="file" id="archivoTest" accept=".txt,text/plain" />
-    <span id="nombreArchivo" style="display: block; margin-top: 8px; color: #555;">Ningún archivo seleccionado</span>
-  </div>
+  <section class="barra-archivo">
+    <label for="archivoTest"><strong>Selecciona tu archivo (.txt):</strong></label>
+    <div class="fila-archivo">
+      <input type="file" id="archivoTest" accept=".txt,text/plain,*/*" />
+    </div>
+    <span id="nombreArchivo">Ningún archivo seleccionado</span>
+
+    <details>
+      <summary>O pega tus preguntas directamente aquí</summary>
+      <textarea id="textoPreguntas" placeholder="1. Enunciado...&#10;   1. Opción A&#10;   2. ✅ Opción correcta"></textarea>
+      <button type="button" class="secundario" onclick="cargarDesdeTextarea()">Cargar desde texto</button>
+    </details>
+  </section>
 
   <div class="marcador" id="marcador" style="display:none;">
-    <span>Ronda: <span id="numRonda">1</span></span>
-    <span class="ok">Correctas: <span id="cntCorrectas">0</span></span>
-    <span class="ko">Fallidas: <span id="cntFallidas">0</span></span>
-    <span>Pendientes en ronda: <span id="cntRestantes">0</span></span>
+    <div class="stat">
+      <span class="stat-label">Ronda</span>
+      <span class="stat-valor" id="numRonda">1</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Correctas</span>
+      <span class="stat-valor ok" id="cntCorrectas">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Fallidas</span>
+      <span class="stat-valor ko" id="cntFallidas">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Pendientes</span>
+      <span class="stat-valor" id="cntRestantes">0</span>
+    </div>
   </div>
 
-  <div id="zonaTest"></div>
+  <main id="zonaTest"></main>
 
   <script>
     let todasLasPreguntas = [];
@@ -44,6 +310,21 @@
     let totalFallidas = 0;
     let respondidaActual = false;
 
+    function procesarTextoCargado(texto, origen) {
+      const etiqueta = document.getElementById("nombreArchivo");
+      todasLasPreguntas = parsearTexto(texto);
+      etiqueta.textContent = `${origen} — ${todasLasPreguntas.length} preguntas cargadas`;
+
+      if (todasLasPreguntas.length === 0) {
+        document.getElementById("marcador").style.display = "none";
+        document.getElementById("zonaTest").innerHTML =
+          `<div class="tarjeta"><p class="ko" style="margin:0;">No se detectaron preguntas válidas. Revisa el formato y la marca ✅.</p></div>`;
+        return;
+      }
+
+      iniciarJuego();
+    }
+
     document.getElementById("archivoTest").addEventListener("change", async (event) => {
       const archivo = event.target.files[0];
       const etiqueta = document.getElementById("nombreArchivo");
@@ -54,18 +335,13 @@
       }
 
       const texto = await archivo.text();
-      todasLasPreguntas = parsearTexto(texto);
-      etiqueta.textContent = `Archivo: ${archivo.name} — ${todasLasPreguntas.length} preguntas cargadas`;
-
-      if (todasLasPreguntas.length === 0) {
-        document.getElementById("marcador").style.display = "none";
-        document.getElementById("zonaTest").innerHTML =
-          `<p class="ko">No se detectaron preguntas válidas. Revisa el formato y la marca ✅.</p>`;
-        return;
-      }
-
-      iniciarJuego();
+      procesarTextoCargado(texto, `Archivo: ${archivo.name}`);
     });
+
+    function cargarDesdeTextarea() {
+      const texto = document.getElementById("textoPreguntas").value;
+      procesarTextoCargado(texto, "Texto pegado");
+    }
 
     function guardarSiValida(lista, preg) {
       if (preg && preg.enunciado && preg.opciones.length >= 2 && preg.correcta !== null) {
@@ -155,7 +431,7 @@
       totalCorrectas = 0;
       totalFallidas = 0;
 
-      document.getElementById("marcador").style.display = "flex";
+      document.getElementById("marcador").style.display = "grid";
       mostrarSiguientePregunta();
     }
 
@@ -188,20 +464,21 @@
       let opcionesHtml = "";
       p.opciones.forEach((op, j) => {
         opcionesHtml += `
-          <label class="opcion">
-            <input type="radio" name="opcionActual" value="${j}"> ${j + 1}. ${op}
+          <label class="opcion" data-idx="${j}">
+            <input type="radio" name="opcionActual" value="${j}">
+            <span><strong>${j + 1}.</strong> ${op}</span>
           </label>
         `;
       });
 
       zona.innerHTML = `
         <div class="tarjeta">
-          <div class="meta">Ronda ${rondaActual} · Quedan ${colaRonda.length} en esta ronda</div>
-          <p><strong>${p.enunciado}</strong></p>
+          <span class="meta">Ronda ${rondaActual} · ${colaRonda.length} pendientes</span>
+          <p class="enunciado"><strong>${p.enunciado}</strong></p>
           <div id="listaOpciones">${opcionesHtml}</div>
           <button id="btnResponder" onclick="responderPregunta()">Responder</button>
           <button id="btnSiguiente" onclick="avanzarPregunta()" style="display:none;">Siguiente</button>
-          <div id="feedback" style="margin-top: 12px;"></div>
+          <div id="feedback"></div>
         </div>
       `;
     }
@@ -213,7 +490,8 @@
       const fb = document.getElementById("feedback");
 
       if (!marcada) {
-        fb.innerHTML = `<span class="ko">Selecciona una opción antes de responder.</span>`;
+        fb.className = "feedback ko-box";
+        fb.innerHTML = `Selecciona una opción antes de responder.`;
         return;
       }
 
@@ -223,16 +501,28 @@
 
       document.querySelectorAll('input[name="opcionActual"]').forEach(r => r.disabled = true);
 
+      const etiquetas = document.querySelectorAll("#listaOpciones .opcion");
+      etiquetas.forEach(lbl => {
+        const idx = Number(lbl.dataset.idx);
+        if (idx === p.correcta) {
+          lbl.classList.add("es-correcta");
+        } else if (idx === elegida && elegida !== p.correcta) {
+          lbl.classList.add("es-incorrecta");
+        }
+      });
+
       if (elegida === p.correcta) {
         totalCorrectas++;
         if (!acertadasFinal.some(item => item.id === p.id)) {
           acertadasFinal.push(p);
         }
-        fb.innerHTML = `<p class="ok">✔ Correcto</p>`;
+        fb.className = "feedback ok-box";
+        fb.innerHTML = `<strong>✔ Correcto</strong>`;
       } else {
         totalFallidas++;
         fallidasEstaRonda.push(p);
-        fb.innerHTML = `<p class="ko">✘ Incorrecto — Volverá en la siguiente ronda. Correcta: ${p.correcta + 1}. ${p.opciones[p.correcta]}</p>`;
+        fb.className = "feedback ko-box";
+        fb.innerHTML = `<strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong>`;
       }
 
       actualizarMarcador();
@@ -254,10 +544,10 @@
 
       zona.innerHTML = `
         <div class="tarjeta">
-          <h2>¡Has completado todas las preguntas!</h2>
+          <h2 style="margin-top:0;">¡Has completado todas las preguntas!</h2>
           <p>
-            Total de respuestas correctas: <span class="ok">${totalCorrectas}</span> ·
-            Total de respuestas fallidas: <span class="ko">${totalFallidas}</span>
+            Correctas: <span class="ok">${totalCorrectas}</span> ·
+            Fallidas: <span class="ko">${totalFallidas}</span>
           </p>
           <h3>Preguntas acertadas (${acertadasFinal.length}):</h3>
           <ul class="lista-final">${itemsCorrectos}</ul>
