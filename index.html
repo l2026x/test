@@ -217,14 +217,14 @@
       gap: 14px;
       padding: 16px 18px;
       margin: 18px 0 6px;
-      border: 2px solid #fcd34d;
+      border: 2px solid #f59e0b;
       background: var(--warn-bg);
       border-radius: 12px;
       cursor: pointer;
       font-size: 23px;
       line-height: 1.4;
       color: #78350f;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .caja-repaso input[type="checkbox"] {
@@ -349,7 +349,7 @@
     let rondaActual = 1;
     let colaRonda = [];
     let siguienteRondaCola = [];
-    let preguntasSegundaRonda = []; // Preguntas que pasaron a la 2.ª ronda (por fallo o por marca)
+    let preguntasSegundaRonda = [];
     let acertadasFinal = [];
     let totalCorrectas = 0;
     let totalFallidas = 0;
@@ -494,12 +494,11 @@
       if (!siguienteRondaCola.some(item => item.id === pregunta.id)) {
         siguienteRondaCola.push(pregunta);
       }
-      // Si se termina la ronda 1 y va a entrar a la ronda 2, lo registramos
       if (rondaActual === 1) {
         const existente = preguntasSegundaRonda.find(item => item.id === pregunta.id);
         if (!existente) {
           preguntasSegundaRonda.push({ ...pregunta, motivo });
-        } else if (motivo === "Fallida" && existente.motivo !== "Fallida") {
+        } else if (motivo.includes("Fallida") && !existente.motivo.includes("Fallida")) {
           existente.motivo = "Fallida + Marcada";
         }
       }
