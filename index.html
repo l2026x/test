@@ -9,15 +9,15 @@
       --bg: #f4f6f9;
       --card: #ffffff;
       --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --muted: #4b5563;
+      --border: #d1d5db;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --ko: #b91c1c;
       --ko-bg: #fee2e2;
-      --radius: 12px;
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
@@ -31,83 +31,83 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      max-width: 780px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 20px 14px 64px;
+      padding: 24px 16px 72px;
       line-height: 1.55;
-      font-size: 20px;
+      font-size: 24px;
     }
 
     .cabecera {
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     h1 {
-      font-size: 32px;
-      margin: 0 0 8px;
+      font-size: 40px;
+      margin: 0 0 10px;
       letter-spacing: -0.02em;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .subtitulo {
       margin: 0;
       color: var(--muted);
-      font-size: 20px;
+      font-size: 24px;
     }
 
     .barra-archivo {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      font-size: 20px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      font-size: 24px;
     }
 
     .fila-archivo {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      margin-top: 12px;
+      gap: 14px;
+      margin-top: 14px;
     }
 
     input[type="file"] {
-      font-size: 18px;
+      font-size: 22px;
       max-width: 100%;
     }
 
     #nombreArchivo {
       display: block;
-      margin-top: 12px;
+      margin-top: 14px;
       color: var(--muted);
-      font-size: 19px;
+      font-size: 22px;
     }
 
     details {
-      margin-top: 14px;
+      margin-top: 16px;
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 16px;
     }
 
     summary {
       cursor: pointer;
-      font-weight: 600;
-      font-size: 20px;
+      font-weight: 700;
+      font-size: 24px;
       color: var(--primary);
       user-select: none;
     }
 
     textarea {
       width: 100%;
-      min-height: 170px;
-      margin-top: 12px;
-      padding: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      min-height: 200px;
+      margin-top: 14px;
+      padding: 16px;
+      border: 1px solid #9ca3af;
+      border-radius: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 18px;
+      font-size: 22px;
       line-height: 1.5;
       background: #fafafa;
       resize: vertical;
@@ -115,22 +115,23 @@
 
     .marcador {
       display: grid;
-      grid-template-columns: repeat(2, minmax(140px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .stat {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
 
     .stat-label {
       display: block;
-      font-size: 16px;
+      font-size: 19px;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -138,8 +139,9 @@
     }
 
     .stat-valor {
-      font-size: 28px;
-      font-weight: 700;
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.15;
     }
 
     .ok { color: var(--ok); font-weight: 700; }
@@ -149,71 +151,71 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
     .meta {
       display: inline-block;
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 21px;
+      font-weight: 700;
       color: var(--primary);
       background: #eff6ff;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .enunciado {
-      font-size: 24px;
-      line-height: 1.45;
-      margin: 0 0 18px;
+      font-size: 30px;
+      line-height: 1.4;
+      margin: 0 0 22px;
     }
 
     .opcion {
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 14px 14px;
-      margin: 10px 0;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      gap: 14px;
+      padding: 18px;
+      margin: 12px 0;
+      border: 2px solid var(--border);
+      border-radius: 12px;
       cursor: pointer;
-      font-size: 21px;
+      font-size: 26px;
       line-height: 1.45;
       transition: background 0.15s, border-color 0.15s;
     }
 
     .opcion:hover {
       background: #f9fafb;
-      border-color: #cbd5e1;
+      border-color: #9ca3af;
     }
 
     .opcion input[type="radio"] {
-      margin-top: 5px;
-      transform: scale(1.4);
+      margin-top: 7px;
+      transform: scale(1.65);
       flex-shrink: 0;
     }
 
     .opcion.es-correcta {
       background: var(--ok-bg);
-      border-color: #86efac;
+      border-color: #22c55e;
     }
 
     .opcion.es-incorrecta {
       background: var(--ko-bg);
-      border-color: #fca5a5;
+      border-color: #ef4444;
     }
 
     button {
       width: 100%;
-      padding: 15px 20px;
-      font-size: 21px;
-      font-weight: 600;
+      padding: 18px 24px;
+      font-size: 26px;
+      font-weight: 700;
       cursor: pointer;
-      margin-top: 14px;
-      border-radius: 10px;
+      margin-top: 16px;
+      border-radius: 12px;
       border: 1px solid var(--primary);
       background: var(--primary);
       color: #fff;
@@ -227,7 +229,7 @@
     button.secundario {
       background: #fff;
       color: var(--text);
-      border-color: #cbd5e1;
+      border-color: #9ca3af;
     }
 
     button.secundario:hover {
@@ -235,10 +237,10 @@
     }
 
     .feedback {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-size: 20px;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 25px;
       line-height: 1.45;
     }
 
@@ -255,14 +257,23 @@
     .lista-final {
       background: #f9fafb;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 16px 16px 34px;
-      margin: 14px 0 20px;
-      font-size: 20px;
+      border-radius: 12px;
+      padding: 18px 18px 18px 40px;
+      margin: 16px 0 22px;
+      font-size: 24px;
     }
 
     .lista-final li {
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 18px 12px 64px; font-size: 23px; }
+      h1 { font-size: 34px; }
+      .enunciado { font-size: 28px; }
+      .opcion { font-size: 25px; padding: 16px; }
+      .tarjeta, .barra-archivo { padding: 18px; }
+      button { font-size: 25px; padding: 18px 16px; }
     }
   </style>
 </head>
@@ -551,12 +562,12 @@
 
       zona.innerHTML = `
         <div class="tarjeta">
-          <h2 style="margin-top:0;">¡Has completado todas las preguntas!</h2>
+          <h2 style="margin-top:0; font-size:32px;">¡Has completado todas las preguntas!</h2>
           <p>
             Correctas: <span class="ok">${totalCorrectas}</span> ·
             Fallidas: <span class="ko">${totalFallidas}</span>
           </p>
-          <h3>Preguntas acertadas (${acertadasFinal.length}):</h3>
+          <h3 style="font-size:26px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
           <ul class="lista-final">${itemsCorrectos}</ul>
           <button onclick="iniciarJuego()">Repetir test desde el principio</button>
         </div>
