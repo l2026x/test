@@ -159,15 +159,59 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
     }
 
+    .cabecera-tarjeta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
     .meta {
       display: inline-block;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--primary);
       background: #eff6ff;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 999px;
-      margin-bottom: 16px;
+    }
+
+    .etiqueta-repaso {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .etiqueta-repaso:hover {
+      background: #f3f4f6;
+      color: var(--text);
+    }
+
+    .etiqueta-repaso.activa {
+      background: var(--warn-bg);
+      border-color: #f59e0b;
+      color: #78350f;
+    }
+
+    .etiqueta-repaso input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #d97706;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .enunciado {
@@ -209,28 +253,6 @@
     .opcion.es-incorrecta {
       background: var(--ko-bg);
       border-color: #ef4444;
-    }
-
-    .caja-repaso {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px 18px;
-      margin: 18px 0 6px;
-      border: 2px solid #f59e0b;
-      background: var(--warn-bg);
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 23px;
-      line-height: 1.4;
-      color: #78350f;
-      font-weight: 700;
-    }
-
-    .caja-repaso input[type="checkbox"] {
-      margin-top: 6px;
-      transform: scale(1.65);
-      flex-shrink: 0;
     }
 
     button {
@@ -295,9 +317,10 @@
     @media (max-width: 600px) {
       body { padding: 18px 12px 64px; font-size: 23px; }
       h1 { font-size: 34px; }
+      .meta { font-size: 18px; padding: 6px 12px; }
+      .etiqueta-repaso { font-size: 16px; padding: 5px 10px; }
       .enunciado { font-size: 28px; }
       .opcion { font-size: 25px; padding: 16px; }
-      .caja-repaso { font-size: 22px; padding: 15px; }
       .tarjeta, .barra-archivo { padding: 18px; }
       button { font-size: 25px; padding: 18px 16px; }
     }
@@ -504,6 +527,14 @@
       }
     }
 
+    function actualizarEstiloRepaso() {
+      const chk = document.getElementById("chkRepasar");
+      const lbl = document.getElementById("lblRepasar");
+      if (chk && lbl) {
+        lbl.classList.toggle("activa", chk.checked);
+      }
+    }
+
     function mostrarSiguientePregunta() {
       actualizarMarcador();
       respondidaActual = false;
@@ -535,13 +566,15 @@
 
       zona.innerHTML = `
         <div class="tarjeta">
-          <span class="meta">Ronda ${rondaActual} · ${colaRonda.length} pendientes</span>
+          <div class="cabecera-tarjeta">
+            <span class="meta">Ronda ${rondaActual} · ${colaRonda.length} pendientes</span>
+            <label class="etiqueta-repaso" id="lblRepasar" title="Repetir en la siguiente ronda aunque la aciertes">
+              <input type="checkbox" id="chkRepasar" onchange="actualizarEstiloRepaso()">
+              <span>Repasar en 2.ª ronda</span>
+            </label>
+          </div>
           <p class="enunciado"><strong>${p.enunciado}</strong></p>
           <div id="listaOpciones">${opcionesHtml}</div>
-          <label class="caja-repaso">
-            <input type="checkbox" id="chkRepasar">
-            <span>Repasar en la siguiente ronda (aunque la acierte)</span>
-          </label>
           <button id="btnResponder" onclick="responderPregunta()">Responder</button>
           <button id="btnSiguiente" onclick="avanzarPregunta()" style="display:none;">Siguiente</button>
           <div id="feedback"></div>
