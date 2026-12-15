@@ -38,13 +38,10 @@
       padding: 24px 16px 72px;
       line-height: 1.55;
       font-size: 24px;
-      overflow-wrap: anywhere;
-      word-break: break-word;
     }
 
     .cabecera {
       margin-bottom: 24px;
-      min-width: 0;
     }
 
     h1 {
@@ -52,14 +49,12 @@
       margin: 0 0 10px;
       letter-spacing: -0.02em;
       line-height: 1.2;
-      overflow-wrap: anywhere;
     }
 
     .subtitulo {
       margin: 0;
       color: var(--muted);
       font-size: 24px;
-      overflow-wrap: anywhere;
     }
 
     .barra-archivo {
@@ -70,7 +65,6 @@
       margin-bottom: 22px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
       font-size: 24px;
-      min-width: 0;
     }
 
     .fila-archivo {
@@ -79,7 +73,6 @@
       align-items: center;
       gap: 14px;
       margin-top: 14px;
-      min-width: 0;
     }
 
     input[type="file"] {
@@ -92,14 +85,12 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 22px;
-      overflow-wrap: anywhere;
     }
 
     details {
       margin-top: 16px;
       border-top: 1px solid var(--border);
       padding-top: 16px;
-      min-width: 0;
     }
 
     summary {
@@ -108,12 +99,10 @@
       font-size: 24px;
       color: var(--primary);
       user-select: none;
-      overflow-wrap: anywhere;
     }
 
     textarea {
       width: 100%;
-      max-width: 100%;
       min-height: 200px;
       margin-top: 14px;
       padding: 16px;
@@ -124,12 +113,11 @@
       line-height: 1.5;
       background: #fafafa;
       resize: vertical;
-      overflow-wrap: anywhere;
     }
 
     .marcador {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(150px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -140,7 +128,6 @@
       border-radius: 12px;
       padding: 16px 18px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      min-width: 0;
     }
 
     .stat-label {
@@ -151,15 +138,12 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 4px;
-      overflow-wrap: anywhere;
     }
 
     .stat-valor {
-      display: block;
       font-size: 36px;
       font-weight: 800;
       line-height: 1.15;
-      overflow-wrap: anywhere;
     }
 
     .ok { color: var(--ok); font-weight: 700; }
@@ -173,7 +157,6 @@
       padding: 24px;
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      min-width: 0;
     }
 
     .cabecera-tarjeta {
@@ -183,26 +166,22 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 18px;
-      min-width: 0;
     }
 
     .meta {
       display: inline-block;
-      max-width: 100%;
       font-size: 20px;
       font-weight: 700;
       color: var(--primary);
       background: #eff6ff;
       padding: 7px 14px;
       border-radius: 999px;
-      overflow-wrap: anywhere;
     }
 
     .etiqueta-repaso {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      max-width: 100%;
       font-size: 17px;
       font-weight: 600;
       color: var(--muted);
@@ -213,12 +192,6 @@
       cursor: pointer;
       user-select: none;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
-      min-width: 0;
-    }
-
-    .etiqueta-repaso span {
-      min-width: 0;
-      overflow-wrap: anywhere;
     }
 
     .etiqueta-repaso:hover {
@@ -245,9 +218,6 @@
       font-size: 30px;
       line-height: 1.4;
       margin: 0 0 22px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-      word-break: break-word;
     }
 
     .opcion {
@@ -262,14 +232,6 @@
       font-size: 26px;
       line-height: 1.45;
       transition: background 0.15s, border-color 0.15s;
-      min-width: 0;
-    }
-
-    .opcion > span {
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
-      word-break: break-word;
     }
 
     .opcion:hover {
@@ -295,10 +257,8 @@
 
     .fila-navegacion {
       display: flex;
-      flex-wrap: wrap;
       gap: 12px;
       margin-top: 16px;
-      min-width: 0;
     }
 
     .fila-navegacion button {
@@ -307,7 +267,6 @@
 
     button {
       width: 100%;
-      max-width: 100%;
       padding: 18px 24px;
       font-size: 26px;
       font-weight: 700;
@@ -318,9 +277,6 @@
       background: var(--primary);
       color: #fff;
       transition: background 0.15s, opacity 0.15s;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      min-width: 0;
     }
 
     button:hover:not(:disabled) {
@@ -343,8 +299,7 @@
     }
 
     button.btn-flecha {
-      flex: 1 1 160px;
-      min-width: 0;
+      flex: 1;
       padding: 16px 14px;
       font-size: 23px;
     }
@@ -355,699 +310,3 @@
       border-radius: 12px;
       font-size: 25px;
       line-height: 1.45;
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      min-width: 0;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .feedback.ok-box {
-      background: var(--ok-bg);
-      color: var(--ok);
-    }
-
-    .feedback.ko-box {
-      background: var(--ko-bg);
-      color: var(--ko);
-    }
-
-    .aviso-revision {
-      display: inline-block;
-      max-width: 100%;
-      font-size: 17px;
-      font-weight: 700;
-      color: #78350f;
-      background: var(--warn-bg);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-      overflow-wrap: anywhere;
-    }
-
-    .lista-final {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px 18px 18px 40px;
-      margin: 16px 0 22px;
-      font-size: 24px;
-      min-width: 0;
-    }
-
-    .lista-final li {
-      margin-bottom: 12px;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    @media (max-width: 600px) {
-      body { padding: 18px 12px 64px; font-size: 23px; }
-      h1 { font-size: 34px; }
-      .meta { font-size: 18px; padding: 6px 12px; }
-      .etiqueta-repaso { font-size: 16px; padding: 5px 10px; }
-      .enunciado { font-size: 28px; }
-      .opcion { font-size: 25px; padding: 16px; }
-      .tarjeta, .barra-archivo { padding: 18px; }
-      button { font-size: 25px; padding: 18px 16px; }
-      button.btn-flecha { font-size: 21px; padding: 15px 10px; }
-      .feedback { font-size: 23px; padding: 16px 18px; }
-    }
-  </style>
-</head>
-<body>
-  <header class="cabecera">
-    <h1>Test de Preguntas (Una a Una)</h1>
-    <p class="subtitulo">Repasa por rondas hasta acertar todas las preguntas.</p>
-  </header>
-
-  <section class="barra-archivo">
-    <label for="archivoTest"><strong>Selecciona tu archivo (.txt):</strong></label>
-    <div class="fila-archivo">
-      <input type="file" id="archivoTest" accept=".txt,text/plain,*/*" />
-    </div>
-    <span id="nombreArchivo">Ningún archivo seleccionado</span>
-
-    <details>
-      <summary>O pega tus preguntas directamente aquí</summary>
-      <textarea id="textoPreguntas" placeholder="1. Enunciado...&#10;   1. Opción A&#10;   2. ✅ Opción correcta"></textarea>
-      <button type="button" class="secundario" onclick="cargarDesdeTextarea()">Cargar desde texto</button>
-    </details>
-  </section>
-
-  <div class="marcador" id="marcador" style="display:none;">
-    <div class="stat">
-      <span class="stat-label">Ronda</span>
-      <span class="stat-valor" id="numRonda">1</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Correctas</span>
-      <span class="stat-valor ok" id="cntCorrectas">0</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Fallidas</span>
-      <span class="stat-valor ko" id="cntFallidas">0</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Pendientes</span>
-      <span class="stat-valor" id="cntRestantes">0</span>
-    </div>
-  </div>
-
-  <main id="zonaTest"></main>
-
-  <script>
-    let todasLasPreguntas = [];
-    let rondaActual = 1;
-    let colaRonda = [];
-    let historialRonda = [];
-    let indiceHistorial = -1;
-    let siguienteRondaCola = [];
-    let preguntasSegundaRonda = [];
-    let acertadasFinal = [];
-    let totalCorrectas = 0;
-    let totalFallidas = 0;
-    let descargaRealizada = false;
-
-    function normalizarTextoPlano(texto) {
-      return String(texto ?? "").replace(/\r\n?/g, "\n");
-    }
-
-    function procesarTextoCargado(texto, origen) {
-      const etiqueta = document.getElementById("nombreArchivo");
-      todasLasPreguntas = parsearTexto(normalizarTextoPlano(texto));
-      etiqueta.textContent = `${origen} — ${todasLasPreguntas.length} preguntas cargadas`;
-
-      if (todasLasPreguntas.length === 0) {
-        document.getElementById("marcador").style.display = "none";
-        const zona = document.getElementById("zonaTest");
-        zona.textContent = "";
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "tarjeta";
-        const p = document.createElement("p");
-        p.className = "ko";
-        p.style.margin = "0";
-        p.textContent = "No se detectaron preguntas válidas. Revisa el formato y la marca ✅.";
-        tarjeta.appendChild(p);
-        zona.appendChild(tarjeta);
-        return;
-      }
-
-      iniciarJuego();
-    }
-
-    document.getElementById("archivoTest").addEventListener("change", async (event) => {
-      const archivo = event.target.files[0];
-      const etiqueta = document.getElementById("nombreArchivo");
-
-      if (!archivo) {
-        etiqueta.textContent = "Ningún archivo seleccionado";
-        return;
-      }
-
-      const texto = await archivo.text();
-      procesarTextoCargado(texto, `Archivo: ${archivo.name}`);
-    });
-
-    function cargarDesdeTextarea() {
-      const texto = document.getElementById("textoPreguntas").value;
-      procesarTextoCargado(texto, "Texto pegado");
-    }
-
-    function guardarSiValida(lista, preg) {
-      if (preg && preg.enunciado && preg.opciones.length >= 2) {
-        if (preg.correcta === null) preg.correcta = 0;
-        lista.push(preg);
-      }
-    }
-
-    function agregarOpcion(pregunta, rawTexto) {
-      const contenido = rawTexto.trim();
-      if (!contenido) return;
-      const esCorrecta = contenido.includes("✅");
-      const textoLimpio = contenido.replaceAll("✅", "").trim();
-      if (!textoLimpio) return;
-
-      const idx = pregunta.opciones.length;
-      pregunta.opciones.push(textoLimpio);
-      if (esCorrecta && pregunta.correcta === null) pregunta.correcta = idx;
-    }
-
-    function parsearTexto(texto) {
-      const lineas = normalizarTextoPlano(texto)
-        .split("\n")
-        .filter(l => l.trim() !== "");
-
-      const preguntas = [];
-      let actual = null;
-      let idContador = 1;
-
-      for (const linea of lineas) {
-        const tieneSangria = /^\s+/.test(linea);
-        const matchNumerada = linea.match(/^\s*(\d+)\.\s+(.*)$/);
-        if (!matchNumerada) continue;
-
-        const num = Number(matchNumerada[1]);
-        const contenido = matchNumerada[2].trim();
-
-        // 1) Si tiene espacios delante, SIEMPRE es una opción de la pregunta actual
-        if (tieneSangria) {
-          if (actual) {
-            agregarOpcion(actual, contenido);
-          }
-          continue;
-        }
-
-        // 2) No tiene espacios delante:
-        // Caso inicial: aún no hay pregunta activa -> empieza pregunta 1
-        if (!actual) {
-          const textoEnunciado = contenido.replaceAll("✅", "").trim();
-          if (textoEnunciado) {
-            actual = { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null };
-          }
-          continue;
-        }
-
-        // Si ya tenemos al menos 2 opciones Y el número coincide con el siguiente número de pregunta (2, 3, 4... 100),
-        // entonces empieza la siguiente pregunta.
-        if (actual.opciones.length >= 2 && num === idContador) {
-          guardarSiValida(preguntas, actual);
-          const textoEnunciado = contenido.replaceAll("✅", "").trim();
-          actual = textoEnunciado
-            ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
-            : null;
-        } else {
-          // En cualquier otro caso (por ejemplo "1. Primera opción..." sin sangría, o una opción "3." sin sangría)
-          // pertenece como opción a la pregunta actual.
-          agregarOpcion(actual, contenido);
-        }
-      }
-
-      guardarSiValida(preguntas, actual);
-      return preguntas;
-    }
-
-    function barajarLista(array) {
-      const copia = [...array];
-      for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copia[i], copia[j]] = [copia[j], copia[i]];
-      }
-      return copia;
-    }
-
-    function barajarOpciones(pregunta) {
-      const textoCorrecto = pregunta.opciones[pregunta.correcta];
-      const copia = barajarLista(pregunta.opciones);
-
-      return {
-        ...pregunta,
-        opciones: copia,
-        correcta: copia.indexOf(textoCorrecto)
-      };
-    }
-
-    function prepararRonda(lista) {
-      const mezcladas = barajarLista(lista);
-      return mezcladas.map(p => barajarOpciones(p));
-    }
-
-    function iniciarJuego() {
-      rondaActual = 1;
-      colaRonda = prepararRonda(todasLasPreguntas);
-      historialRonda = [];
-      indiceHistorial = -1;
-      siguienteRondaCola = [];
-      preguntasSegundaRonda = [];
-      acertadasFinal = [];
-      totalCorrectas = 0;
-      totalFallidas = 0;
-      descargaRealizada = false;
-
-      document.getElementById("marcador").style.display = "grid";
-      cargarSiguienteEnHistorial();
-    }
-
-    function contarPendientesRonda() {
-      const noRespondidaEnHistorial = historialRonda.some(item => !item.respondida) ? 1 : 0;
-      return colaRonda.length + noRespondidaEnHistorial;
-    }
-
-    function actualizarMarcador() {
-      document.getElementById("numRonda").textContent = rondaActual;
-      document.getElementById("cntCorrectas").textContent = totalCorrectas;
-      document.getElementById("cntFallidas").textContent = totalFallidas;
-      document.getElementById("cntRestantes").textContent = contarPendientesRonda();
-    }
-
-    function encolarSiguienteRonda(pregunta, motivo) {
-      if (!siguienteRondaCola.some(item => item.id === pregunta.id)) {
-        siguienteRondaCola.push(pregunta);
-      }
-      if (rondaActual === 1) {
-        const existente = preguntasSegundaRonda.find(item => item.id === pregunta.id);
-        if (!existente) {
-          preguntasSegundaRonda.push({ ...pregunta, motivo });
-        } else if (motivo.includes("Fallida") && !existente.motivo.includes("Fallida")) {
-          existente.motivo = "Fallida + Marcada";
-        }
-      }
-    }
-
-    function quitarDeSiguienteRondaSiSoloMarcada(preguntaId) {
-      const idxSeg = preguntasSegundaRonda.findIndex(item => item.id === preguntaId);
-      if (idxSeg !== -1 && preguntasSegundaRonda[idxSeg].motivo === "Marcada para repasar") {
-        preguntasSegundaRonda.splice(idxSeg, 1);
-        const idxCola = siguienteRondaCola.findIndex(item => item.id === preguntaId);
-        if (idxCola !== -1) siguienteRondaCola.splice(idxCola, 1);
-      }
-    }
-
-    function alCambiarCheckboxRepaso() {
-      const chk = document.getElementById("chkRepasar");
-      const lbl = document.getElementById("lblRepasar");
-      const registro = historialRonda[indiceHistorial];
-      if (!chk || !lbl || !registro) return;
-
-      lbl.classList.toggle("activa", chk.checked);
-      registro.repasar = chk.checked;
-
-      if (registro.respondida) {
-        const p = registro.pregunta;
-        const acerto = registro.elegida === p.correcta;
-        if (chk.checked) {
-          encolarSiguienteRonda(p, acerto ? "Marcada para repasar" : "Fallida + Marcada");
-        } else if (acerto) {
-          quitarDeSiguienteRondaSiSoloMarcada(p.id);
-        }
-        renderizarPreguntaActual();
-      }
-    }
-
-    function cargarSiguienteEnHistorial() {
-      if (colaRonda.length === 0) {
-        if (siguienteRondaCola.length > 0) {
-          rondaActual++;
-          colaRonda = prepararRonda(siguienteRondaCola);
-          siguienteRondaCola = [];
-          historialRonda = [];
-          indiceHistorial = -1;
-        } else {
-          mostrarResumenFinal();
-          return;
-        }
-      }
-
-      const siguiente = colaRonda.shift();
-      historialRonda.push({
-        pregunta: siguiente,
-        respondida: false,
-        elegida: null,
-        repasar: false
-      });
-      indiceHistorial = historialRonda.length - 1;
-      renderizarPreguntaActual();
-    }
-
-    function irAnterior() {
-      if (indiceHistorial > 0) {
-        indiceHistorial--;
-        renderizarPreguntaActual();
-      }
-    }
-
-    function irSiguiente() {
-      const actual = historialRonda[indiceHistorial];
-      if (!actual) return;
-
-      if (indiceHistorial < historialRonda.length - 1) {
-        indiceHistorial++;
-        renderizarPreguntaActual();
-      } else if (actual.respondida) {
-        cargarSiguienteEnHistorial();
-      }
-    }
-
-    function renderizarPreguntaActual() {
-      actualizarMarcador();
-      const registro = historialRonda[indiceHistorial];
-      if (!registro) return;
-
-      const p = registro.pregunta;
-      const zona = document.getElementById("zonaTest");
-      const pendientes = contarPendientesRonda();
-      const esRevision = indiceHistorial < historialRonda.length - 1;
-
-      zona.textContent = "";
-
-      const tarjeta = document.createElement("div");
-      tarjeta.className = "tarjeta";
-
-      const cabecera = document.createElement("div");
-      cabecera.className = "cabecera-tarjeta";
-
-      const meta = document.createElement("span");
-      meta.className = "meta";
-      meta.textContent = `Ronda ${rondaActual} · ${pendientes} pendientes`;
-
-      const lblRepaso = document.createElement("label");
-      lblRepaso.className = `etiqueta-repaso ${registro.repasar ? "activa" : ""}`;
-      lblRepaso.id = "lblRepasar";
-      lblRepaso.title = "Repetir en la siguiente ronda aunque la aciertes";
-
-      const chkRepasar = document.createElement("input");
-      chkRepasar.type = "checkbox";
-      chkRepasar.id = "chkRepasar";
-      chkRepasar.checked = Boolean(registro.repasar);
-      chkRepasar.addEventListener("change", alCambiarCheckboxRepaso);
-
-      const spanRepaso = document.createElement("span");
-      spanRepaso.textContent = "Repasar en 2.ª ronda";
-
-      lblRepaso.append(chkRepasar, spanRepaso);
-      cabecera.append(meta, lblRepaso);
-      tarjeta.appendChild(cabecera);
-
-      if (esRevision) {
-        const divRev = document.createElement("div");
-        const spanRev = document.createElement("span");
-        spanRev.className = "aviso-revision";
-        spanRev.textContent = `Revisando pregunta ${indiceHistorial + 1} de ${historialRonda.length}`;
-        divRev.appendChild(spanRev);
-        tarjeta.appendChild(divRev);
-      }
-
-      const pEnunciado = document.createElement("p");
-      pEnunciado.className = "enunciado";
-      pEnunciado.textContent = p.enunciado;
-      tarjeta.appendChild(pEnunciado);
-
-      const listaOpciones = document.createElement("div");
-      listaOpciones.id = "listaOpciones";
-
-      p.opciones.forEach((op, j) => {
-        const labelOp = document.createElement("label");
-        labelOp.className = "opcion";
-        labelOp.dataset.idx = String(j);
-
-        const radio = document.createElement("input");
-        radio.type = "radio";
-        radio.name = "opcionActual";
-        radio.value = String(j);
-
-        if (registro.respondida) {
-          radio.disabled = true;
-          if (j === registro.elegida) radio.checked = true;
-          if (j === p.correcta) {
-            labelOp.classList.add("es-correcta");
-          } else if (j === registro.elegida && registro.elegida !== p.correcta) {
-            labelOp.classList.add("es-incorrecta");
-          }
-        }
-
-        const spanTexto = document.createElement("span");
-        const strongNum = document.createElement("strong");
-        strongNum.textContent = `${j + 1}. `;
-        spanTexto.append(strongNum, document.createTextNode(op));
-
-        labelOp.append(radio, spanTexto);
-        listaOpciones.appendChild(labelOp);
-      });
-
-      tarjeta.appendChild(listaOpciones);
-
-      if (!registro.respondida) {
-        const btnResponder = document.createElement("button");
-        btnResponder.id = "btnResponder";
-        btnResponder.type = "button";
-        btnResponder.textContent = "Responder";
-        btnResponder.addEventListener("click", responderPregunta);
-        tarjeta.appendChild(btnResponder);
-      } else if (registro.elegida === p.correcta) {
-        const fb = document.createElement("div");
-        fb.className = "feedback ok-box";
-        const st = document.createElement("strong");
-        st.textContent = "✔ Correcto";
-        fb.appendChild(st);
-
-        if (registro.repasar) {
-          const extra = document.createElement("span");
-          extra.className = "warn";
-          extra.textContent = " · También volverá en la siguiente ronda por estar marcada.";
-          fb.appendChild(extra);
-        }
-        tarjeta.appendChild(fb);
-      } else {
-        const fb = document.createElement("div");
-        fb.className = "feedback ko-box";
-        const st1 = document.createElement("strong");
-        st1.textContent = "✘ Incorrecto";
-        const mid = document.createTextNode(" — Volverá en la siguiente ronda. Correcta: ");
-        const st2 = document.createElement("strong");
-        st2.textContent = `${p.correcta + 1}. ${p.opciones[p.correcta]}`;
-        fb.append(st1, mid, st2);
-        tarjeta.appendChild(fb);
-      }
-
-      const avisoSinSeleccion = document.createElement("div");
-      avisoSinSeleccion.id = "avisoSinSeleccion";
-      tarjeta.appendChild(avisoSinSeleccion);
-
-      const filaNav = document.createElement("div");
-      filaNav.className = "fila-navegacion";
-
-      const btnAnt = document.createElement("button");
-      btnAnt.type = "button";
-      btnAnt.className = "secundario btn-flecha";
-      btnAnt.textContent = "← Anterior";
-      btnAnt.disabled = indiceHistorial <= 0;
-      btnAnt.addEventListener("click", irAnterior);
-
-      const btnSig = document.createElement("button");
-      btnSig.type = "button";
-      btnSig.className = "btn-flecha";
-      btnSig.textContent = "Siguiente →";
-      btnSig.disabled = !registro.respondida;
-      btnSig.addEventListener("click", irSiguiente);
-
-      filaNav.append(btnAnt, btnSig);
-      tarjeta.appendChild(filaNav);
-
-      zona.appendChild(tarjeta);
-    }
-
-    function responderPregunta() {
-      const registro = historialRonda[indiceHistorial];
-      if (!registro || registro.respondida) return;
-
-      const marcada = document.querySelector('input[name="opcionActual"]:checked');
-      const aviso = document.getElementById("avisoSinSeleccion");
-
-      if (!marcada) {
-        if (aviso) {
-          aviso.textContent = "";
-          const fb = document.createElement("div");
-          fb.className = "feedback ko-box";
-          fb.textContent = "Selecciona una opción antes de responder.";
-          aviso.appendChild(fb);
-        }
-        return;
-      }
-
-      const p = registro.pregunta;
-      const elegida = Number(marcada.value);
-      registro.respondida = true;
-      registro.elegida = elegida;
-
-      if (elegida === p.correcta) {
-        totalCorrectas++;
-        if (!acertadasFinal.some(item => item.id === p.id)) {
-          acertadasFinal.push(p);
-        }
-        if (registro.repasar) {
-          encolarSiguienteRonda(p, "Marcada para repasar");
-        }
-      } else {
-        totalFallidas++;
-        encolarSiguienteRonda(p, registro.repasar ? "Fallida + Marcada" : "Fallida");
-      }
-
-      renderizarPreguntaActual();
-    }
-
-    function generarTextoSegundaRonda() {
-      const fecha = new Date().toLocaleString("es-ES");
-      let lineas = [
-        "PREGUNTAS CONTESTADAS EN LA SEGUNDA RONDA",
-        `Fecha: ${fecha}`,
-        `Total en 2.ª ronda: ${preguntasSegundaRonda.length}`,
-        "==========================================",
-        ""
-      ];
-
-      if (preguntasSegundaRonda.length === 0) {
-        lineas.push("No hubo preguntas en la segunda ronda (acertaste todas en la primera y no marcaste ninguna).");
-      } else {
-        preguntasSegundaRonda.forEach((p, idx) => {
-          const respuestaCorrecta = p.opciones[p.correcta];
-          lineas.push(`${idx + 1}. ${p.enunciado}`);
-          lineas.push(`   Respuesta correcta: ${respuestaCorrecta}`);
-          if (p.motivo) {
-            lineas.push(`   Motivo: ${p.motivo}`);
-          }
-          lineas.push("");
-        });
-      }
-
-      return lineas.join("\n");
-    }
-
-    function descargarTxtSegundaRonda() {
-      const contenido = generarTextoSegundaRonda();
-      const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const enlace = document.createElement("a");
-      enlace.href = url;
-      enlace.download = "preguntas-segunda-ronda.txt";
-      document.body.appendChild(enlace);
-      enlace.click();
-      document.body.removeChild(enlace);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function mostrarResumenFinal() {
-      document.getElementById("cntRestantes").textContent = "0";
-      const zona = document.getElementById("zonaTest");
-
-      if (!descargaRealizada) {
-        descargaRealizada = true;
-        descargarTxtSegundaRonda();
-      }
-
-      zona.textContent = "";
-      const tarjeta = document.createElement("div");
-      tarjeta.className = "tarjeta";
-
-      const h2 = document.createElement("h2");
-      h2.style.marginTop = "0";
-      h2.style.fontSize = "32px";
-      h2.textContent = "¡Has completado todas las preguntas!";
-
-      const pStats = document.createElement("p");
-      const spanOk = document.createElement("span");
-      spanOk.className = "ok";
-      spanOk.textContent = String(totalCorrectas);
-      const spanKo = document.createElement("span");
-      spanKo.className = "ko";
-      spanKo.textContent = String(totalFallidas);
-      pStats.append(
-        document.createTextNode("Correctas: "),
-        spanOk,
-        document.createTextNode(" · Fallidas: "),
-        spanKo
-      );
-
-      const pInfo = document.createElement("p");
-      pInfo.style.background = "#eff6ff";
-      pInfo.style.padding = "14px 16px";
-      pInfo.style.borderRadius = "10px";
-      pInfo.style.color = "#1e3a8a";
-      pInfo.textContent = "Se ha generado el archivo preguntas-segunda-ronda.txt con las preguntas de la segunda ronda.";
-
-      const btnDescarga = document.createElement("button");
-      btnDescarga.type = "button";
-      btnDescarga.className = "secundario";
-      btnDescarga.textContent = "Descargar preguntas-segunda-ronda.txt";
-      btnDescarga.addEventListener("click", descargarTxtSegundaRonda);
-
-      const h3Seg = document.createElement("h3");
-      h3Seg.style.fontSize = "26px";
-      h3Seg.style.marginTop = "24px";
-      h3Seg.textContent = `Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):`;
-
-      const ulSeg = document.createElement("ul");
-      ulSeg.className = "lista-final";
-      if (preguntasSegundaRonda.length === 0) {
-        const li = document.createElement("li");
-        li.textContent = "Ninguna pregunta pasó a la segunda ronda.";
-        ulSeg.appendChild(li);
-      } else {
-        preguntasSegundaRonda.forEach(p => {
-          const li = document.createElement("li");
-          const st = document.createElement("strong");
-          st.textContent = p.enunciado;
-          const em = document.createElement("em");
-          em.textContent = ` (${p.motivo})`;
-          li.append(st, document.createTextNode(` — ${p.opciones[p.correcta]}`), em);
-          ulSeg.appendChild(li);
-        });
-      }
-
-      const h3Ok = document.createElement("h3");
-      h3Ok.style.fontSize = "26px";
-      h3Ok.textContent = `Preguntas acertadas (${acertadasFinal.length}):`;
-
-      const ulOk = document.createElement("ul");
-      ulOk.className = "lista-final";
-      acertadasFinal.forEach(p => {
-        const li = document.createElement("li");
-        const st = document.createElement("strong");
-        st.textContent = p.enunciado;
-        li.append(st, document.createTextNode(` — ${p.opciones[p.correcta]}`));
-        ulOk.appendChild(li);
-      });
-
-      const btnRepetir = document.createElement("button");
-      btnRepetir.type = "button";
-      btnRepetir.textContent = "Repetir test desde el principio";
-      btnRepetir.addEventListener("click", iniciarJuego);
-
-      tarjeta.append(h2, pStats, pInfo, btnDescarga, h3Seg, ulSeg, h3Ok, ulOk, btnRepetir);
-      zona.appendChild(tarjeta);
-    }
-  </script>
-</body>
-</html>
