@@ -521,7 +521,8 @@
     }
 
     function guardarSiValida(lista, preg) {
-      if (preg && preg.enunciado && preg.opciones.length >= 2 && preg.correcta !== null) {
+      if (preg && preg.enunciado && preg.opciones.length >= 2) {
+        if (preg.correcta === null) preg.correcta = 0;
         lista.push(preg);
       }
     }
@@ -529,13 +530,13 @@
     function agregarOpcion(pregunta, rawTexto) {
       const contenido = rawTexto.trim();
       if (!contenido) return;
-      const esCorrecta = contenido.startsWith("✅");
-      const textoLimpio = esCorrecta ? contenido.replace(/^✅\s*/, "").trim() : contenido;
+      const esCorrecta = contenido.includes("✅");
+      const textoLimpio = contenido.replaceAll("✅", "").trim();
       if (!textoLimpio) return;
 
       const idx = pregunta.opciones.length;
       pregunta.opciones.push(textoLimpio);
-      if (esCorrecta) pregunta.correcta = idx;
+      if (esCorrecta && pregunta.correcta === null) pregunta.correcta = idx;
     }
 
     function parsearTexto(texto) {
@@ -548,24 +549,32 @@
       let idContador = 1;
 
       for (const linea of lineas) {
-        const matchNumerada = linea.match(/^\s*\d{1,3}\.\s+(.*)$/);
-        if (!matchNumerada) continue;
+        const tieneSangria = /^\s+/.test(linea);
+        const matchInciso = linea.match(/^\s+\d+\.\s+(.*)$/);
+        const matchPregunta = linea.match(/^\d{1,3}\.\s+(.*)$/);
 
-        const contenido = matchNumerada[1].trim();
+        if (matchInciso && actual) {
+          agregarOpcion(actual, matchInciso[1]);
+          continue;
+        }
 
-        if (!actual) {
-          const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
-          actual = textoEnunciado
-            ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
-            : null;
-        } else if (actual.opciones.length >= 2) {
-          guardarSiValida(preguntas, actual);
-          const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
-          actual = textoEnunciado
-            ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
-            : null;
-        } else {
-          agregarOpcion(actual, contenido);
+        if (matchPregunta && !tieneSangria) {
+          const contenido = matchPregunta[1].trim();
+
+          if (actual && actual.opciones.length >= 2) {
+            guardarSiValida(preguntas, actual);
+            const textoEnunciado = contenido.replaceAll("✅", "").trim();
+            actual = textoEnunciado
+              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
+              : null;
+          } else if (!actual) {
+            const textoEnunciado = contenido.replaceAll("✅", "").trim();
+            actual = textoEnunciado
+              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
+              : null;
+          } else {
+            agregarOpcion(actual, contenido);
+          }
         }
       }
 
