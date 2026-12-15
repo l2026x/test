@@ -472,16 +472,13 @@
     let totalFallidas = 0;
     let descargaRealizada = false;
 
-    function blindarTextoPlano(texto) {
-      return String(texto ?? "")
-        .replace(/\r\n?/g, "\n")
-        .replace(/<\/(script)/gi, "<\\/$1");
+    function normalizarTextoPlano(texto) {
+      return String(texto ?? "").replace(/\r\n?/g, "\n");
     }
 
     function procesarTextoCargado(texto, origen) {
       const etiqueta = document.getElementById("nombreArchivo");
-      const textoBlindado = blindarTextoPlano(texto);
-      todasLasPreguntas = parsearTexto(textoBlindado);
+      todasLasPreguntas = parsearTexto(normalizarTextoPlano(texto));
       etiqueta.textContent = `${origen} — ${todasLasPreguntas.length} preguntas cargadas`;
 
       if (todasLasPreguntas.length === 0) {
@@ -540,7 +537,7 @@
     }
 
     function parsearTexto(texto) {
-      const lineas = blindarTextoPlano(texto)
+      const lineas = normalizarTextoPlano(texto)
         .split("\n")
         .filter(l => l.trim() !== "");
 
@@ -550,31 +547,42 @@
 
       for (const linea of lineas) {
         const tieneSangria = /^\s+/.test(linea);
-        const matchInciso = linea.match(/^\s+\d+\.\s+(.*)$/);
-        const matchPregunta = linea.match(/^\d{1,3}\.\s+(.*)$/);
+        const matchNumerada = linea.match(/^\s*(\d+)\.\s+(.*)$/);
+        if (!matchNumerada) continue;
 
-        if (matchInciso && actual) {
-          agregarOpcion(actual, matchInciso[1]);
+        const num = Number(matchNumerada[1]);
+        const contenido = matchNumerada[2].trim();
+
+        // 1) Si tiene espacios delante, SIEMPRE es una opción de la pregunta actual
+        if (tieneSangria) {
+          if (actual) {
+            agregarOpcion(actual, contenido);
+          }
           continue;
         }
 
-        if (matchPregunta && !tieneSangria) {
-          const contenido = matchPregunta[1].trim();
-
-          if (actual && actual.opciones.length >= 2) {
-            guardarSiValida(preguntas, actual);
-            const textoEnunciado = contenido.replaceAll("✅", "").trim();
-            actual = textoEnunciado
-              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
-              : null;
-          } else if (!actual) {
-            const textoEnunciado = contenido.replaceAll("✅", "").trim();
-            actual = textoEnunciado
-              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
-              : null;
-          } else {
-            agregarOpcion(actual, contenido);
+        // 2) No tiene espacios delante:
+        // Caso inicial: aún no hay pregunta activa -> empieza pregunta 1
+        if (!actual) {
+          const textoEnunciado = contenido.replaceAll("✅", "").trim();
+          if (textoEnunciado) {
+            actual = { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null };
           }
+          continue;
+        }
+
+        // Si ya tenemos al menos 2 opciones Y el número coincide con el siguiente número de pregunta (2, 3, 4... 100),
+        // entonces empieza la siguiente pregunta.
+        if (actual.opciones.length >= 2 && num === idContador) {
+          guardarSiValida(preguntas, actual);
+          const textoEnunciado = contenido.replaceAll("✅", "").trim();
+          actual = textoEnunciado
+            ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
+            : null;
+        } else {
+          // En cualquier otro caso (por ejemplo "1. Primera opción..." sin sangría, o una opción "3." sin sangría)
+          // pertenece como opción a la pregunta actual.
+          agregarOpcion(actual, contenido);
         }
       }
 
