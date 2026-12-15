@@ -218,6 +218,7 @@
       font-size: 30px;
       line-height: 1.4;
       margin: 0 0 22px;
+      font-weight: 700;
     }
 
     .opcion {
@@ -419,15 +420,31 @@
     let totalFallidas = 0;
     let descargaRealizada = false;
 
+    // Neutraliza etiquetas o cierres de <script> en texto plano antes de parsear
+    function blindarTextoPlano(texto) {
+      return String(texto ?? "")
+        .replace(/\r\n?/g, "\n")
+        .replace(/<\/(script)/gi, "<\\/$1");
+    }
+
     function procesarTextoCargado(texto, origen) {
       const etiqueta = document.getElementById("nombreArchivo");
-      todasLasPreguntas = parsearTexto(texto);
+      const textoBlindado = blindarTextoPlano(texto);
+      todasLasPreguntas = parsearTexto(textoBlindado);
       etiqueta.textContent = `${origen} — ${todasLasPreguntas.length} preguntas cargadas`;
 
       if (todasLasPreguntas.length === 0) {
         document.getElementById("marcador").style.display = "none";
-        document.getElementById("zonaTest").innerHTML =
-          `<div class="tarjeta"><p class="ko" style="margin:0;">No se detectaron preguntas válidas. Revisa el formato y la marca ✅.</p></div>`;
+        const zona = document.getElementById("zonaTest");
+        zona.textContent = "";
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta";
+        const p = document.createElement("p");
+        p.className = "ko";
+        p.style.margin = "0";
+        p.textContent = "No se detectaron preguntas válidas. Revisa el formato y la marca ✅.";
+        tarjeta.appendChild(p);
+        zona.appendChild(tarjeta);
         return;
       }
 
@@ -471,8 +488,8 @@
     }
 
     function parsearTexto(texto) {
-      const lineas = texto
-        .split(/\r?\n/)
+      const lineas = blindarTextoPlano(texto)
+        .split("\n")
         .filter(l => l.trim() !== "");
 
       const preguntas = [];
@@ -480,38 +497,25 @@
       let idContador = 1;
 
       for (const linea of lineas) {
-        const tieneSangria = /^\s+/.test(linea);
-        const matchInciso = linea.match(/^\s+\d+\.\s+(.*)$/);
-        const matchPregunta = linea.match(/^\d{1,3}\.\s+(.*)$/);
+        const matchNumerada = linea.match(/^\s*\d{1,3}\.\s+(.*)$/);
+        if (!matchNumerada) continue;
 
-        // Opción indentada (ej. "   1. Opción" o "   2. ✅ Opción")
-        if (matchInciso && actual) {
-          agregarOpcion(actual, matchInciso[1]);
-          continue;
-        }
+        const contenido = matchNumerada[1].trim();
 
-        // Línea sin sangría que empieza por "<número>."
-        if (matchPregunta && !tieneSangria) {
-          const contenido = matchPregunta[1].trim();
-
-          // Si ya tenemos una pregunta con al menos 2 opciones, cualquier línea
-          // nueva numerada sin sangría inicia la siguiente pregunta (sin importar
-          // si la anterior tenía 2, 3, 4 o más opciones).
-          if (actual && actual.opciones.length >= 2) {
-            guardarSiValida(preguntas, actual);
-            const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
-            actual = textoEnunciado
-              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
-              : null;
-          } else if (!actual) {
-            const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
-            actual = textoEnunciado
-              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
-              : null;
-          } else {
-            // Aún no hay 2 opciones en la pregunta actual: se trata como opción
-            agregarOpcion(actual, contenido);
-          }
+        if (!actual) {
+          const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
+          actual = textoEnunciado
+            ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
+            : null;
+        } else if (actual.opciones.length >= 2) {
+          // Si ya hay al menos 2 opciones, cualquier siguiente línea numerada inicia una nueva pregunta
+          guardarSiValida(preguntas, actual);
+          const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
+          actual = textoEnunciado
+            ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
+            : null;
+        } else {
+          agregarOpcion(actual, contenido);
         }
       }
 
@@ -670,68 +674,148 @@
       const pendientes = contarPendientesRonda();
       const esRevision = indiceHistorial < historialRonda.length - 1;
 
-      let opcionesHtml = "";
+      zona.textContent = "";
+
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "tarjeta";
+
+      // Cabecera
+      const cabecera = document.createElement("div");
+      cabecera.className = "cabecera-tarjeta";
+
+      const meta = document.createElement("span");
+      meta.className = "meta";
+      meta.textContent = `Ronda ${rondaActual} · ${pendientes} pendientes`;
+
+      const lblRepaso = document.createElement("label");
+      lblRepaso.className = `etiqueta-repaso ${registro.repasar ? "activa" : ""}`;
+      lblRepaso.id = "lblRepasar";
+      lblRepaso.title = "Repetir en la siguiente ronda aunque la aciertes";
+
+      const chkRepasar = document.createElement("input");
+      chkRepasar.type = "checkbox";
+      chkRepasar.id = "chkRepasar";
+      chkRepasar.checked = Boolean(registro.repasar);
+      chkRepasar.addEventListener("change", alCambiarCheckboxRepaso);
+
+      const spanRepaso = document.createElement("span");
+      spanRepaso.textContent = "Repasar en 2.ª ronda";
+
+      lblRepaso.append(chkRepasar, spanRepaso);
+      cabecera.append(meta, lblRepaso);
+      tarjeta.appendChild(cabecera);
+
+      // Aviso revisión
+      if (esRevision) {
+        const divRev = document.createElement("div");
+        const spanRev = document.createElement("span");
+        spanRev.className = "aviso-revision";
+        spanRev.textContent = `Revisando pregunta ${indiceHistorial + 1} de ${historialRonda.length}`;
+        divRev.appendChild(spanRev);
+        tarjeta.appendChild(divRev);
+      }
+
+      // Enunciado (seguro con textContent)
+      const pEnunciado = document.createElement("p");
+      pEnunciado.className = "enunciado";
+      pEnunciado.textContent = p.enunciado;
+      tarjeta.appendChild(pEnunciado);
+
+      // Opciones (seguro con textContent)
+      const listaOpciones = document.createElement("div");
+      listaOpciones.id = "listaOpciones";
+
       p.opciones.forEach((op, j) => {
-        let claseExtra = "";
-        let checkedAttr = "";
-        let disabledAttr = "";
+        const labelOp = document.createElement("label");
+        labelOp.className = "opcion";
+        labelOp.dataset.idx = String(j);
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "opcionActual";
+        radio.value = String(j);
 
         if (registro.respondida) {
-          disabledAttr = "disabled";
-          if (j === registro.elegida) checkedAttr = "checked";
+          radio.disabled = true;
+          if (j === registro.elegida) radio.checked = true;
           if (j === p.correcta) {
-            claseExtra = "es-correcta";
+            labelOp.classList.add("es-correcta");
           } else if (j === registro.elegida && registro.elegida !== p.correcta) {
-            claseExtra = "es-incorrecta";
+            labelOp.classList.add("es-incorrecta");
           }
         }
 
-        opcionesHtml += `
-          <label class="opcion ${claseExtra}" data-idx="${j}">
-            <input type="radio" name="opcionActual" value="${j}" ${checkedAttr} ${disabledAttr}>
-            <span><strong>${j + 1}.</strong> ${op}</span>
-          </label>
-        `;
+        const spanTexto = document.createElement("span");
+        const strongNum = document.createElement("strong");
+        strongNum.textContent = `${j + 1}. `;
+        spanTexto.append(strongNum, document.createTextNode(op));
+
+        labelOp.append(radio, spanTexto);
+        listaOpciones.appendChild(labelOp);
       });
 
-      let huecoResponder = "";
+      tarjeta.appendChild(listaOpciones);
+
+      // Hueco responder / feedback
       if (!registro.respondida) {
-        huecoResponder = `<button id="btnResponder" onclick="responderPregunta()">Responder</button>`;
+        const btnResponder = document.createElement("button");
+        btnResponder.id = "btnResponder";
+        btnResponder.type = "button";
+        btnResponder.textContent = "Responder";
+        btnResponder.addEventListener("click", responderPregunta);
+        tarjeta.appendChild(btnResponder);
       } else if (registro.elegida === p.correcta) {
-        const extraRepaso = registro.repasar
-          ? ` · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`
-          : "";
-        huecoResponder = `<div class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}</div>`;
+        const fb = document.createElement("div");
+        fb.className = "feedback ok-box";
+        const st = document.createElement("strong");
+        st.textContent = "✔ Correcto";
+        fb.appendChild(st);
+
+        if (registro.repasar) {
+          const extra = document.createElement("span");
+          extra.className = "warn";
+          extra.textContent = " · También volverá en la siguiente ronda por estar marcada.";
+          fb.appendChild(extra);
+        }
+        tarjeta.appendChild(fb);
       } else {
-        huecoResponder = `<div class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${p.opciones[p.correcta]}</strong></div>`;
+        const fb = document.createElement("div");
+        fb.className = "feedback ko-box";
+        const st1 = document.createElement("strong");
+        st1.textContent = "✘ Incorrecto";
+        const mid = document.createTextNode(" — Volverá en la siguiente ronda. Correcta: ");
+        const st2 = document.createElement("strong");
+        st2.textContent = `${p.correcta + 1}. ${p.opciones[p.correcta]}`;
+        fb.append(st1, mid, st2);
+        tarjeta.appendChild(fb);
       }
 
-      const deshabilitarAnterior = indiceHistorial <= 0 ? "disabled" : "";
-      const deshabilitarSiguiente = !registro.respondida ? "disabled" : "";
-      const etiquetaRevision = esRevision
-        ? `<div><span class="aviso-revision">Revisando pregunta ${indiceHistorial + 1} de ${historialRonda.length}</span></div>`
-        : "";
+      const avisoSinSeleccion = document.createElement("div");
+      avisoSinSeleccion.id = "avisoSinSeleccion";
+      tarjeta.appendChild(avisoSinSeleccion);
 
-      zona.innerHTML = `
-        <div class="tarjeta">
-          <div class="cabecera-tarjeta">
-            <span class="meta">Ronda ${rondaActual} · ${pendientes} pendientes</span>
-            <label class="etiqueta-repaso ${registro.repasar ? "activa" : ""}" id="lblRepasar" title="Repetir en la siguiente ronda aunque la aciertes">
-              <input type="checkbox" id="chkRepasar" ${registro.repasar ? "checked" : ""} onchange="alCambiarCheckboxRepaso()">
-              <span>Repasar en 2.ª ronda</span>
-            </label>
-          </div>
-          ${etiquetaRevision}
-          <p class="enunciado"><strong>${p.enunciado}</strong></p>
-          <div id="listaOpciones">${opcionesHtml}</div>
-          ${huecoResponder}
-          <div id="avisoSinSeleccion"></div>
-          <div class="fila-navegacion">
-            <button type="button" class="secundario btn-flecha" onclick="irAnterior()" ${deshabilitarAnterior}>← Anterior</button>
-            <button type="button" class="btn-flecha" onclick="irSiguiente()" ${deshabilitarSiguiente}>Siguiente →</button>
-          </div>
-        </div>
-      `;
+      // Navegación
+      const filaNav = document.createElement("div");
+      filaNav.className = "fila-navegacion";
+
+      const btnAnt = document.createElement("button");
+      btnAnt.type = "button";
+      btnAnt.className = "secundario btn-flecha";
+      btnAnt.textContent = "← Anterior";
+      btnAnt.disabled = indiceHistorial <= 0;
+      btnAnt.addEventListener("click", irAnterior);
+
+      const btnSig = document.createElement("button");
+      btnSig.type = "button";
+      btnSig.className = "btn-flecha";
+      btnSig.textContent = "Siguiente →";
+      btnSig.disabled = !registro.respondida;
+      btnSig.addEventListener("click", irSiguiente);
+
+      filaNav.append(btnAnt, btnSig);
+      tarjeta.appendChild(filaNav);
+
+      zona.appendChild(tarjeta);
     }
 
     function responderPregunta() {
@@ -743,7 +827,11 @@
 
       if (!marcada) {
         if (aviso) {
-          aviso.innerHTML = `<div class="feedback ko-box">Selecciona una opción antes de responder.</div>`;
+          aviso.textContent = "";
+          const fb = document.createElement("div");
+          fb.className = "feedback ko-box";
+          fb.textContent = "Selecciona una opción antes de responder.";
+          aviso.appendChild(fb);
         }
         return;
       }
@@ -818,34 +906,86 @@
         descargarTxtSegundaRonda();
       }
 
-      let itemsSegunda = preguntasSegundaRonda.length > 0
-        ? preguntasSegundaRonda.map(p => `<li><strong>${p.enunciado}</strong> — ${p.opciones[p.correcta]} <em>(${p.motivo})</em></li>`).join("")
-        : `<li>Ninguna pregunta pasó a la segunda ronda.</li>`;
+      zona.textContent = "";
+      const tarjeta = document.createElement("div");
+      tarjeta.className = "tarjeta";
 
-      let itemsCorrectos = acertadasFinal
-        .map(p => `<li><strong>${p.enunciado}</strong> — ${p.opciones[p.correcta]}</li>`)
-        .join("");
+      const h2 = document.createElement("h2");
+      h2.style.marginTop = "0";
+      h2.style.fontSize = "32px";
+      h2.textContent = "¡Has completado todas las preguntas!";
 
-      zona.innerHTML = `
-        <div class="tarjeta">
-          <h2 style="margin-top:0; font-size:32px;">¡Has completado todas las preguntas!</h2>
-          <p>
-            Correctas: <span class="ok">${totalCorrectas}</span> ·
-            Fallidas: <span class="ko">${totalFallidas}</span>
-          </p>
-          <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a;">
-            Se ha generado el archivo <strong>preguntas-segunda-ronda.txt</strong> con las preguntas de la segunda ronda.
-          </p>
-          <button type="button" class="secundario" onclick="descargarTxtSegundaRonda()">Descargar preguntas-segunda-ronda.txt</button>
+      const pStats = document.createElement("p");
+      const spanOk = document.createElement("span");
+      spanOk.className = "ok";
+      spanOk.textContent = String(totalCorrectas);
+      const spanKo = document.createElement("span");
+      spanKo.className = "ko";
+      spanKo.textContent = String(totalFallidas);
+      pStats.append(
+        document.createTextNode("Correctas: "),
+        spanOk,
+        document.createTextNode(" · Fallidas: "),
+        spanKo
+      );
 
-          <h3 style="font-size:26px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
-          <ul class="lista-final">${itemsSegunda}</ul>
+      const pInfo = document.createElement("p");
+      pInfo.style.background = "#eff6ff";
+      pInfo.style.padding = "14px 16px";
+      pInfo.style.borderRadius = "10px";
+      pInfo.style.color = "#1e3a8a";
+      pInfo.textContent = "Se ha generado el archivo preguntas-segunda-ronda.txt con las preguntas de la segunda ronda.";
 
-          <h3 style="font-size:26px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
-          <ul class="lista-final">${itemsCorrectos}</ul>
-          <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
-        </div>
-      `;
+      const btnDescarga = document.createElement("button");
+      btnDescarga.type = "button";
+      btnDescarga.className = "secundario";
+      btnDescarga.textContent = "Descargar preguntas-segunda-ronda.txt";
+      btnDescarga.addEventListener("click", descargarTxtSegundaRonda);
+
+      const h3Seg = document.createElement("h3");
+      h3Seg.style.fontSize = "26px";
+      h3Seg.style.marginTop = "24px";
+      h3Seg.textContent = `Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):`;
+
+      const ulSeg = document.createElement("ul");
+      ulSeg.className = "lista-final";
+      if (preguntasSegundaRonda.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "Ninguna pregunta pasó a la segunda ronda.";
+        ulSeg.appendChild(li);
+      } else {
+        preguntasSegundaRonda.forEach(p => {
+          const li = document.createElement("li");
+          const st = document.createElement("strong");
+          st.textContent = p.enunciado;
+          const em = document.createElement("em");
+          em.textContent = ` (${p.motivo})`;
+          li.append(st, document.createTextNode(` — ${p.opciones[p.correcta]}`), em);
+          ulSeg.appendChild(li);
+        });
+      }
+
+      const h3Ok = document.createElement("h3");
+      h3Ok.style.fontSize = "26px";
+      h3Ok.textContent = `Preguntas acertadas (${acertadasFinal.length}):`;
+
+      const ulOk = document.createElement("ul");
+      ulOk.className = "lista-final";
+      acertadasFinal.forEach(p => {
+        const li = document.createElement("li");
+        const st = document.createElement("strong");
+        st.textContent = p.enunciado;
+        li.append(st, document.createTextNode(` — ${p.opciones[p.correcta]}`));
+        ulOk.appendChild(li);
+      });
+
+      const btnRepetir = document.createElement("button");
+      btnRepetir.type = "button";
+      btnRepetir.textContent = "Repetir test desde el principio";
+      btnRepetir.addEventListener("click", iniciarJuego);
+
+      tarjeta.append(h2, pStats, pInfo, btnDescarga, h3Seg, ulSeg, h3Ok, ulOk, btnRepetir);
+      zona.appendChild(tarjeta);
     }
   </script>
 </body>
