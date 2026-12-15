@@ -38,10 +38,13 @@
       padding: 24px 16px 72px;
       line-height: 1.55;
       font-size: 24px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .cabecera {
       margin-bottom: 24px;
+      min-width: 0;
     }
 
     h1 {
@@ -49,12 +52,14 @@
       margin: 0 0 10px;
       letter-spacing: -0.02em;
       line-height: 1.2;
+      overflow-wrap: anywhere;
     }
 
     .subtitulo {
       margin: 0;
       color: var(--muted);
       font-size: 24px;
+      overflow-wrap: anywhere;
     }
 
     .barra-archivo {
@@ -65,6 +70,7 @@
       margin-bottom: 22px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
       font-size: 24px;
+      min-width: 0;
     }
 
     .fila-archivo {
@@ -73,6 +79,7 @@
       align-items: center;
       gap: 14px;
       margin-top: 14px;
+      min-width: 0;
     }
 
     input[type="file"] {
@@ -85,12 +92,14 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 22px;
+      overflow-wrap: anywhere;
     }
 
     details {
       margin-top: 16px;
       border-top: 1px solid var(--border);
       padding-top: 16px;
+      min-width: 0;
     }
 
     summary {
@@ -99,10 +108,12 @@
       font-size: 24px;
       color: var(--primary);
       user-select: none;
+      overflow-wrap: anywhere;
     }
 
     textarea {
       width: 100%;
+      max-width: 100%;
       min-height: 200px;
       margin-top: 14px;
       padding: 16px;
@@ -113,11 +124,12 @@
       line-height: 1.5;
       background: #fafafa;
       resize: vertical;
+      overflow-wrap: anywhere;
     }
 
     .marcador {
       display: grid;
-      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -128,6 +140,7 @@
       border-radius: 12px;
       padding: 16px 18px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      min-width: 0;
     }
 
     .stat-label {
@@ -138,12 +151,15 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .stat-valor {
+      display: block;
       font-size: 36px;
       font-weight: 800;
       line-height: 1.15;
+      overflow-wrap: anywhere;
     }
 
     .ok { color: var(--ok); font-weight: 700; }
@@ -157,6 +173,7 @@
       padding: 24px;
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      min-width: 0;
     }
 
     .cabecera-tarjeta {
@@ -166,22 +183,26 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 18px;
+      min-width: 0;
     }
 
     .meta {
       display: inline-block;
+      max-width: 100%;
       font-size: 20px;
       font-weight: 700;
       color: var(--primary);
       background: #eff6ff;
       padding: 7px 14px;
       border-radius: 999px;
+      overflow-wrap: anywhere;
     }
 
     .etiqueta-repaso {
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      max-width: 100%;
       font-size: 17px;
       font-weight: 600;
       color: var(--muted);
@@ -192,6 +213,12 @@
       cursor: pointer;
       user-select: none;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
+      min-width: 0;
+    }
+
+    .etiqueta-repaso span {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .etiqueta-repaso:hover {
@@ -219,6 +246,8 @@
       line-height: 1.4;
       margin: 0 0 22px;
       font-weight: 700;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .opcion {
@@ -233,6 +262,14 @@
       font-size: 26px;
       line-height: 1.45;
       transition: background 0.15s, border-color 0.15s;
+      min-width: 0;
+    }
+
+    .opcion > span {
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .opcion:hover {
@@ -258,8 +295,10 @@
 
     .fila-navegacion {
       display: flex;
+      flex-wrap: wrap;
       gap: 12px;
       margin-top: 16px;
+      min-width: 0;
     }
 
     .fila-navegacion button {
@@ -268,6 +307,7 @@
 
     button {
       width: 100%;
+      max-width: 100%;
       padding: 18px 24px;
       font-size: 26px;
       font-weight: 700;
@@ -278,6 +318,9 @@
       background: var(--primary);
       color: #fff;
       transition: background 0.15s, opacity 0.15s;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      min-width: 0;
     }
 
     button:hover:not(:disabled) {
@@ -300,7 +343,8 @@
     }
 
     button.btn-flecha {
-      flex: 1;
+      flex: 1 1 160px;
+      min-width: 0;
       padding: 16px 14px;
       font-size: 23px;
     }
@@ -316,6 +360,9 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     .feedback.ok-box {
@@ -330,6 +377,7 @@
 
     .aviso-revision {
       display: inline-block;
+      max-width: 100%;
       font-size: 17px;
       font-weight: 700;
       color: #78350f;
@@ -337,6 +385,7 @@
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
+      overflow-wrap: anywhere;
     }
 
     .lista-final {
@@ -346,10 +395,13 @@
       padding: 18px 18px 18px 40px;
       margin: 16px 0 22px;
       font-size: 24px;
+      min-width: 0;
     }
 
     .lista-final li {
       margin-bottom: 12px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     @media (max-width: 600px) {
@@ -420,7 +472,6 @@
     let totalFallidas = 0;
     let descargaRealizada = false;
 
-    // Neutraliza etiquetas o cierres de <script> en texto plano antes de parsear
     function blindarTextoPlano(texto) {
       return String(texto ?? "")
         .replace(/\r\n?/g, "\n")
@@ -508,7 +559,6 @@
             ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null }
             : null;
         } else if (actual.opciones.length >= 2) {
-          // Si ya hay al menos 2 opciones, cualquier siguiente línea numerada inicia una nueva pregunta
           guardarSiValida(preguntas, actual);
           const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
           actual = textoEnunciado
@@ -679,7 +729,6 @@
       const tarjeta = document.createElement("div");
       tarjeta.className = "tarjeta";
 
-      // Cabecera
       const cabecera = document.createElement("div");
       cabecera.className = "cabecera-tarjeta";
 
@@ -705,7 +754,6 @@
       cabecera.append(meta, lblRepaso);
       tarjeta.appendChild(cabecera);
 
-      // Aviso revisión
       if (esRevision) {
         const divRev = document.createElement("div");
         const spanRev = document.createElement("span");
@@ -715,13 +763,11 @@
         tarjeta.appendChild(divRev);
       }
 
-      // Enunciado (seguro con textContent)
       const pEnunciado = document.createElement("p");
       pEnunciado.className = "enunciado";
       pEnunciado.textContent = p.enunciado;
       tarjeta.appendChild(pEnunciado);
 
-      // Opciones (seguro con textContent)
       const listaOpciones = document.createElement("div");
       listaOpciones.id = "listaOpciones";
 
@@ -756,7 +802,6 @@
 
       tarjeta.appendChild(listaOpciones);
 
-      // Hueco responder / feedback
       if (!registro.respondida) {
         const btnResponder = document.createElement("button");
         btnResponder.id = "btnResponder";
@@ -794,7 +839,6 @@
       avisoSinSeleccion.id = "avisoSinSeleccion";
       tarjeta.appendChild(avisoSinSeleccion);
 
-      // Navegación
       const filaNav = document.createElement("div");
       filaNav.className = "fila-navegacion";
 
