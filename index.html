@@ -53,16 +53,16 @@
       margin: 0 0 10px;
       letter-spacing: -0.02em;
       line-height: 1.2;
-      overflow-wrap: anywhere;
-      word-break: break-all;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .subtitulo {
       margin: 0;
       color: var(--muted);
       font-size: 24px;
-      overflow-wrap: anywhere;
-      word-break: break-all;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .barra-archivo {
@@ -95,8 +95,8 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 22px;
-      overflow-wrap: anywhere;
-      word-break: break-all;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     details {
@@ -152,7 +152,8 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 4px;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .stat-valor {
@@ -195,7 +196,8 @@
       padding: 7px 14px;
       border-radius: 999px;
       max-width: 100%;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .etiqueta-repaso {
@@ -235,7 +237,7 @@
       flex-shrink: 0;
     }
 
-    /* Corte agresivo garantizado en enunciados, opciones, feedback y listas */
+    /* Baja entera si cabe en la siguiente línea; solo se parte si no cabe */
     .enunciado,
     .texto-opcion,
     .feedback,
@@ -244,8 +246,8 @@
       display: block;
       width: 100%;
       max-width: 100%;
-      overflow-wrap: anywhere;
-      word-break: break-all;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .enunciado {
@@ -320,7 +322,8 @@
       border: 1px solid var(--primary);
       background: var(--primary);
       color: #fff;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+      word-break: normal;
       transition: background 0.15s, opacity 0.15s;
     }
 
@@ -380,7 +383,8 @@
       border-radius: 999px;
       margin-bottom: 12px;
       max-width: 100%;
-      overflow-wrap: anywhere;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     .lista-final {
