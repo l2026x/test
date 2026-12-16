@@ -410,6 +410,39 @@
       overflow-wrap: break-word;
     }
 
+    /* Lluvia de billetes durante 1 segundo cada 10 aciertos */
+    .lluvia-billetes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9999;
+    }
+
+    .billete {
+      position: absolute;
+      top: -60px;
+      font-size: 38px;
+      line-height: 1;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: caerBillete 1s linear forwards;
+    }
+
+    @keyframes caerBillete {
+      0% {
+        transform: translate3d(0, -40px, 0) rotate(var(--rot-ini, -15deg));
+        opacity: 1;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--deriva-x, 24px), calc(100vh + 60px), 0) rotate(var(--rot-fin, 35deg));
+        opacity: 0;
+      }
+    }
+
     @media (max-width: 600px) {
       body { padding: 18px 12px 64px; font-size: 21px; }
       h1 { font-size: 32px; }
@@ -421,6 +454,7 @@
       button { font-size: 23px; padding: 18px 16px; }
       button.btn-flecha { font-size: 19px; padding: 15px 10px; }
       .feedback { font-size: 21px; padding: 16px 18px; }
+      .billete { font-size: 32px; }
     }
   </style>
 </head>
@@ -477,6 +511,49 @@
     let totalCorrectas = 0;
     let totalFallidas = 0;
     let descargaRealizada = false;
+    let temporizadorLluvia = null;
+
+    function lanzarLluviaBilletes() {
+      const anterior = document.getElementById("lluviaBilletes");
+      if (anterior) anterior.remove();
+      if (temporizadorLluvia) clearTimeout(temporizadorLluvia);
+
+      const capa = document.createElement("div");
+      capa.id = "lluviaBilletes";
+      capa.className = "lluvia-billetes";
+
+      const emojis = ["💵", "💶", "💸"];
+      const cantidad = 26;
+
+      for (let i = 0; i < cantidad; i++) {
+        const billete = document.createElement("span");
+        billete.className = "billete";
+        billete.textContent = emojis[i % emojis.length];
+
+        const leftPct = Math.random() * 94;
+        const delayMs = Math.random() * 220;
+        const duracionMs = Math.max(650, 1000 - delayMs);
+        const rotIni = `${Math.floor(Math.random() * 50 - 25)}deg`;
+        const rotFin = `${Math.floor(Math.random() * 140 - 70)}deg`;
+        const derivaX = `${Math.floor(Math.random() * 90 - 45)}px`;
+
+        billete.style.left = `${leftPct}%`;
+        billete.style.animationDelay = `${delayMs}ms`;
+        billete.style.animationDuration = `${duracionMs}ms`;
+        billete.style.setProperty("--rot-ini", rotIni);
+        billete.style.setProperty("--rot-fin", rotFin);
+        billete.style.setProperty("--deriva-x", derivaX);
+
+        capa.appendChild(billete);
+      }
+
+      document.body.appendChild(capa);
+
+      temporizadorLluvia = setTimeout(() => {
+        capa.remove();
+        temporizadorLluvia = null;
+      }, 1050);
+    }
 
     function escapeHtml(texto) {
       return String(texto ?? "")
@@ -874,6 +951,9 @@
 
       if (elegida === p.correcta) {
         totalCorrectas++;
+        if (totalCorrectas % 10 === 0) {
+          lanzarLluviaBilletes();
+        }
         if (!acertadasFinal.some(item => item.id === p.id)) {
           acertadasFinal.push(p);
         }
