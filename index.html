@@ -54,7 +54,6 @@
       letter-spacing: -0.02em;
       line-height: 1.2;
       overflow-wrap: break-word;
-      word-break: normal;
     }
 
     .subtitulo {
@@ -62,7 +61,6 @@
       color: var(--muted);
       font-size: 24px;
       overflow-wrap: break-word;
-      word-break: normal;
     }
 
     .barra-archivo {
@@ -96,7 +94,6 @@
       color: var(--muted);
       font-size: 22px;
       overflow-wrap: break-word;
-      word-break: normal;
     }
 
     details {
@@ -153,7 +150,6 @@
       color: var(--muted);
       margin-bottom: 4px;
       overflow-wrap: break-word;
-      word-break: normal;
     }
 
     .stat-valor {
@@ -197,7 +193,6 @@
       border-radius: 999px;
       max-width: 100%;
       overflow-wrap: break-word;
-      word-break: normal;
     }
 
     .etiqueta-repaso {
@@ -245,8 +240,15 @@
       display: block;
       width: 100%;
       max-width: 100%;
+    }
+
+    /* 1. Baja entera a la línea siguiente si no cabe en la actual.
+       2. Si en la línea siguiente tampoco cabe por superar el ancho, se parte. */
+    .palabra {
+      display: inline-block;
+      max-width: 100%;
       overflow-wrap: break-word;
-      word-break: normal;
+      word-break: break-word;
     }
 
     .enunciado {
@@ -322,7 +324,6 @@
       background: var(--primary);
       color: #fff;
       overflow-wrap: break-word;
-      word-break: normal;
       transition: background 0.15s, opacity 0.15s;
     }
 
@@ -383,7 +384,6 @@
       margin-bottom: 12px;
       max-width: 100%;
       overflow-wrap: break-word;
-      word-break: normal;
     }
 
     .lista-final {
@@ -398,6 +398,7 @@
 
     .lista-final li {
       margin-bottom: 12px;
+      overflow-wrap: break-word;
     }
 
     @media (max-width: 600px) {
@@ -475,6 +476,19 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function envolverPalabras(texto) {
+      return String(texto ?? "")
+        .split(/(\s+)/)
+        .filter(parte => parte !== "")
+        .map(parte => {
+          if (/^\s+$/.test(parte)) {
+            return escapeHtml(parte);
+          }
+          return `<span class="palabra">${escapeHtml(parte)}</span>`;
+        })
+        .join("");
     }
 
     function procesarTextoCargado(texto, origen) {
@@ -741,7 +755,7 @@
         opcionesHtml += `
           <label class="opcion ${claseExtra}" data-idx="${j}">
             <input type="radio" name="opcionActual" value="${j}" ${checkedAttr} ${disabledAttr}>
-            <div class="texto-opcion"><strong>${j + 1}.</strong> ${escapeHtml(op)}</div>
+            <div class="texto-opcion"><strong>${j + 1}.</strong> ${envolverPalabras(op)}</div>
           </label>
         `;
       });
@@ -755,7 +769,7 @@
           : "";
         huecoResponder = `<div class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}</div>`;
       } else {
-        huecoResponder = `<div class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${escapeHtml(p.opciones[p.correcta])}</strong></div>`;
+        huecoResponder = `<div class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${envolverPalabras(p.opciones[p.correcta])}</strong></div>`;
       }
 
       const deshabilitarAnterior = indiceHistorial <= 0 ? "disabled" : "";
@@ -774,7 +788,7 @@
             </label>
           </div>
           ${etiquetaRevision}
-          <p class="enunciado"><strong>${escapeHtml(p.enunciado)}</strong></p>
+          <p class="enunciado"><strong>${envolverPalabras(p.enunciado)}</strong></p>
           <div id="listaOpciones">${opcionesHtml}</div>
           ${huecoResponder}
           <div id="avisoSinSeleccion"></div>
@@ -871,11 +885,11 @@
       }
 
       let itemsSegunda = preguntasSegundaRonda.length > 0
-        ? preguntasSegundaRonda.map(p => `<li><strong>${escapeHtml(p.enunciado)}</strong> — ${escapeHtml(p.opciones[p.correcta])} <em>(${escapeHtml(p.motivo)})</em></li>`).join("")
+        ? preguntasSegundaRonda.map(p => `<li><strong>${envolverPalabras(p.enunciado)}</strong> — ${envolverPalabras(p.opciones[p.correcta])} <em>(${escapeHtml(p.motivo)})</em></li>`).join("")
         : `<li>Ninguna pregunta pasó a la segunda ronda.</li>`;
 
       let itemsCorrectos = acertadasFinal
-        .map(p => `<li><strong>${escapeHtml(p.enunciado)}</strong> — ${escapeHtml(p.opciones[p.correcta])}</li>`)
+        .map(p => `<li><strong>${envolverPalabras(p.enunciado)}</strong> — ${envolverPalabras(p.opciones[p.correcta])}</li>`)
         .join("");
 
       zona.innerHTML = `
