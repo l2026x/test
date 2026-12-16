@@ -408,7 +408,7 @@
       overflow-wrap: break-word;
     }
 
-    /* Lluvia de billetes CSS/HTML durante 1 segundo cada 10 aciertos */
+    /* Lluvia de billetes CSS/HTML durante 2 segundos cada 10 aciertos */
     .lluvia-billetes {
       position: fixed;
       top: 0;
@@ -422,16 +422,16 @@
 
     .billete {
       position: fixed;
-      top: -50px;
-      width: 54px;
-      height: 28px;
-      border-radius: 5px;
+      top: -65px;
+      width: 84px;
+      height: 44px;
+      border-radius: 7px;
       background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
       border: 2px solid #bbf7d0;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.24);
       color: #ffffff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 22px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -449,16 +449,16 @@
 
     @keyframes caerBillete {
       0% {
-        top: -45px;
-        transform: translateX(0) rotate(var(--rot-ini, -15deg));
+        top: -60px;
+        transform: translateX(0) rotate(var(--rot-ini, -12deg));
         opacity: 1;
       }
-      85% {
+      88% {
         opacity: 1;
       }
       100% {
         top: 104vh;
-        transform: translateX(var(--deriva-x, 24px)) rotate(var(--rot-fin, 35deg));
+        transform: translateX(var(--deriva-x, 16px)) rotate(var(--rot-fin, 25deg));
         opacity: 0;
       }
     }
@@ -474,7 +474,7 @@
       button { font-size: 23px; padding: 18px 16px; }
       button.btn-flecha { font-size: 19px; padding: 15px 10px; }
       .feedback { font-size: 21px; padding: 16px 18px; }
-      .billete { width: 46px; height: 24px; font-size: 13px; }
+      .billete { width: 72px; height: 38px; font-size: 19px; }
     }
   </style>
 </head>
@@ -542,20 +542,30 @@
       capa.id = "lluviaBilletes";
       capa.className = "lluvia-billetes";
 
-      const cantidad = 28;
+      // Repartimos en columnas separadas para reducir solapes entre billetes grandes
+      const columnas = 8;
+      const filasPorColumna = 2;
+      const cantidad = columnas * filasPorColumna;
+      const duracionTotalMs = 2000;
 
       for (let i = 0; i < cantidad; i++) {
+        const col = i % columnas;
+        const fila = Math.floor(i / columnas);
+
         const billete = document.createElement("div");
         const esEuro = i % 2 === 1;
         billete.className = esEuro ? "billete euro" : "billete";
         billete.textContent = esEuro ? "€" : "$";
 
-        const leftPct = Math.random() * 90 + 2;
-        const delayMs = Math.random() * 200;
-        const duracionMs = Math.max(650, 1000 - delayMs);
-        const rotIni = `${Math.floor(Math.random() * 40 - 20)}deg`;
-        const rotFin = `${Math.floor(Math.random() * 120 - 60)}deg`;
-        const derivaX = `${Math.floor(Math.random() * 80 - 40)}px`;
+        const anchoCarril = 88 / columnas;
+        const jitterX = (Math.random() - 0.5) * (anchoCarril * 0.35);
+        const leftPct = Math.min(90, Math.max(2, 3 + col * anchoCarril + anchoCarril * 0.35 + jitterX));
+
+        const delayMs = fila * 520 + col * 90 + Math.random() * 140;
+        const duracionMs = Math.max(950, duracionTotalMs - delayMs);
+        const rotIni = `${Math.floor(Math.random() * 24 - 12)}deg`;
+        const rotFin = `${Math.floor(Math.random() * 60 - 30)}deg`;
+        const derivaX = `${Math.floor(Math.random() * 36 - 18)}px`;
 
         billete.style.left = `${leftPct}%`;
         billete.style.animationDelay = `${delayMs}ms`;
@@ -572,7 +582,7 @@
       temporizadorLluvia = setTimeout(() => {
         capa.remove();
         temporizadorLluvia = null;
-      }, 1050);
+      }, duracionTotalMs + 60);
     }
 
     function escapeHtml(texto) {
