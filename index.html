@@ -40,7 +40,7 @@
       margin: 0 auto;
       padding: 24px 16px 72px;
       line-height: 1.55;
-      font-size: 24px;
+      font-size: 22px;
       overflow-x: clip;
     }
 
@@ -49,7 +49,7 @@
     }
 
     h1 {
-      font-size: 40px;
+      font-size: 38px;
       margin: 0 0 10px;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -59,7 +59,7 @@
     .subtitulo {
       margin: 0;
       color: var(--muted);
-      font-size: 24px;
+      font-size: 22px;
       overflow-wrap: break-word;
     }
 
@@ -70,7 +70,7 @@
       padding: 22px;
       margin-bottom: 22px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-      font-size: 24px;
+      font-size: 22px;
       max-width: 100%;
       overflow-x: clip;
     }
@@ -84,7 +84,7 @@
     }
 
     input[type="file"] {
-      font-size: 22px;
+      font-size: 20px;
       max-width: 100%;
     }
 
@@ -92,7 +92,7 @@
       display: block;
       margin-top: 14px;
       color: var(--muted);
-      font-size: 22px;
+      font-size: 20px;
       overflow-wrap: break-word;
     }
 
@@ -105,7 +105,7 @@
     summary {
       cursor: pointer;
       font-weight: 700;
-      font-size: 24px;
+      font-size: 22px;
       color: var(--primary);
       user-select: none;
     }
@@ -119,7 +119,7 @@
       border: 1px solid #9ca3af;
       border-radius: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 22px;
+      font-size: 20px;
       line-height: 1.5;
       background: #fafafa;
       resize: vertical;
@@ -143,7 +143,7 @@
 
     .stat-label {
       display: block;
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -153,7 +153,7 @@
     }
 
     .stat-valor {
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 800;
       line-height: 1.15;
     }
@@ -185,7 +185,7 @@
 
     .meta {
       display: inline-block;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       color: var(--primary);
       background: #eff6ff;
@@ -199,7 +199,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--muted);
       background: #f9fafb;
@@ -248,15 +248,16 @@
       white-space: nowrap;
     }
 
-    /* Opción 2 (else): solo si la palabra es más ancha que el contenedor disponible, se parte */
+    /* Opción 2 (else): solo si la palabra es más ancha que el contenedor disponible, se parte y se resalta en azul */
     .palabra.partir-palabra {
       white-space: normal;
       overflow-wrap: anywhere;
       word-break: break-word;
+      color: #1d4ed8;
     }
 
     .enunciado {
-      font-size: 30px;
+      font-size: 28px;
       line-height: 1.4;
       margin: 0 0 22px;
     }
@@ -278,7 +279,7 @@
       border: 2px solid var(--border);
       border-radius: 12px;
       cursor: pointer;
-      font-size: 26px;
+      font-size: 24px;
       line-height: 1.45;
       overflow-x: clip;
       transition: background 0.15s, border-color 0.15s;
@@ -319,7 +320,7 @@
       width: 100%;
       max-width: 100%;
       padding: 18px 24px;
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 700;
       cursor: pointer;
       margin-top: 16px;
@@ -354,14 +355,14 @@
       flex: 1 1 0;
       min-width: 0;
       padding: 16px 14px;
-      font-size: 23px;
+      font-size: 21px;
     }
 
     .feedback {
       margin-top: 16px;
       padding: 18px 24px;
       border-radius: 12px;
-      font-size: 25px;
+      font-size: 23px;
       line-height: 1.45;
       min-height: 68px;
       overflow-x: clip;
@@ -379,7 +380,7 @@
 
     .aviso-revision {
       display: inline-block;
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       color: #78350f;
       background: var(--warn-bg);
@@ -396,7 +397,7 @@
       border-radius: 12px;
       padding: 18px 18px 18px 40px;
       margin: 16px 0 22px;
-      font-size: 24px;
+      font-size: 22px;
       overflow-x: clip;
     }
 
@@ -406,16 +407,16 @@
     }
 
     @media (max-width: 600px) {
-      body { padding: 18px 12px 64px; font-size: 23px; }
-      h1 { font-size: 34px; }
-      .meta { font-size: 18px; padding: 6px 12px; }
-      .etiqueta-repaso { font-size: 16px; padding: 5px 10px; }
-      .enunciado { font-size: 28px; }
-      .opcion { font-size: 25px; padding: 16px; }
+      body { padding: 18px 12px 64px; font-size: 21px; }
+      h1 { font-size: 32px; }
+      .meta { font-size: 16px; padding: 6px 12px; }
+      .etiqueta-repaso { font-size: 14px; padding: 5px 10px; }
+      .enunciado { font-size: 26px; }
+      .opcion { font-size: 23px; padding: 16px; }
       .tarjeta, .barra-archivo { padding: 18px; }
-      button { font-size: 25px; padding: 18px 16px; }
-      button.btn-flecha { font-size: 21px; padding: 15px 10px; }
-      .feedback { font-size: 23px; padding: 16px 18px; }
+      button { font-size: 23px; padding: 18px 16px; }
+      button.btn-flecha { font-size: 19px; padding: 15px 10px; }
+      .feedback { font-size: 21px; padding: 16px 18px; }
     }
   </style>
 </head>
@@ -495,10 +496,6 @@
         .join("");
     }
 
-    function obtenerContenedorDePalabra(spanPalabra) {
-      return spanPalabra.closest(".enunciado, .texto-opcion, .feedback, .lista-final li") || spanPalabra.parentElement;
-    }
-
     function ajustarPalabrasEnContenedor(contenedor) {
       if (!contenedor) return;
       const palabras = contenedor.querySelectorAll(".palabra");
@@ -518,7 +515,7 @@
         // getBoundingClientRect().width mide la palabra completa en una sola línea (white-space: nowrap)
         const anchoPalabra = el.getBoundingClientRect().width;
         if (anchoPalabra > anchoDisponible + 0.5) {
-          // Else: ni siquiera cabe entera en la línea siguiente -> se parte
+          // Else: ni siquiera cabe entera en la línea siguiente -> se parte y se resalta en azul
           el.classList.add("partir-palabra");
         }
       });
@@ -941,7 +938,7 @@
 
       zona.innerHTML = `
         <div class="tarjeta">
-          <h2 style="margin-top:0; font-size:32px;">¡Has completado todas las preguntas!</h2>
+          <h2 style="margin-top:0; font-size:30px;">¡Has completado todas las preguntas!</h2>
           <p>
             Correctas: <span class="ok">${totalCorrectas}</span> ·
             Fallidas: <span class="ko">${totalFallidas}</span>
@@ -951,10 +948,10 @@
           </p>
           <button type="button" class="secundario" onclick="descargarTxtSegundaRonda()">Descargar preguntas-segunda-ronda.txt</button>
 
-          <h3 style="font-size:26px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
+          <h3 style="font-size:24px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
           <ul class="lista-final">${itemsSegunda}</ul>
 
-          <h3 style="font-size:26px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
+          <h3 style="font-size:24px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
           <ul class="lista-final">${itemsCorrectos}</ul>
           <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
         </div>
