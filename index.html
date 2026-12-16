@@ -22,7 +22,9 @@
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html {
       -webkit-text-size-adjust: 100%;
@@ -85,6 +87,7 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 22px;
+      overflow-wrap: anywhere;
     }
 
     details {
@@ -214,6 +217,14 @@
       flex-shrink: 0;
     }
 
+    .enunciado,
+    .opcion,
+    .feedback,
+    .lista-final {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
     .enunciado {
       font-size: 30px;
       line-height: 1.4;
@@ -232,6 +243,11 @@
       font-size: 26px;
       line-height: 1.45;
       transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opcion span {
+      min-width: 0;
+      flex: 1;
     }
 
     .opcion:hover {
