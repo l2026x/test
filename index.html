@@ -46,7 +46,6 @@
 
     .cabecera {
       margin-bottom: 24px;
-      min-width: 0;
     }
 
     h1 {
@@ -55,7 +54,7 @@
       letter-spacing: -0.02em;
       line-height: 1.2;
       overflow-wrap: anywhere;
-      word-break: break-word;
+      word-break: break-all;
     }
 
     .subtitulo {
@@ -63,7 +62,7 @@
       color: var(--muted);
       font-size: 24px;
       overflow-wrap: anywhere;
-      word-break: break-word;
+      word-break: break-all;
     }
 
     .barra-archivo {
@@ -74,7 +73,6 @@
       margin-bottom: 22px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
       font-size: 24px;
-      min-width: 0;
       max-width: 100%;
       overflow-x: clip;
     }
@@ -85,7 +83,6 @@
       align-items: center;
       gap: 14px;
       margin-top: 14px;
-      min-width: 0;
     }
 
     input[type="file"] {
@@ -98,16 +95,14 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 22px;
-      min-width: 0;
       overflow-wrap: anywhere;
-      word-break: break-word;
+      word-break: break-all;
     }
 
     details {
       margin-top: 16px;
       border-top: 1px solid var(--border);
       padding-top: 16px;
-      min-width: 0;
     }
 
     summary {
@@ -177,7 +172,7 @@
       padding: 24px;
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-      min-width: 0;
+      width: 100%;
       max-width: 100%;
       overflow-x: clip;
     }
@@ -189,7 +184,6 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 18px;
-      min-width: 0;
     }
 
     .meta {
@@ -241,22 +235,20 @@
       flex-shrink: 0;
     }
 
+    /* Corte agresivo garantizado en enunciados, opciones, feedback y listas */
     .enunciado,
-    .enunciado *,
-    .opcion *,
+    .texto-opcion,
     .feedback,
-    .feedback *,
     .lista-final,
-    .lista-final * {
-      min-width: 0;
+    .lista-final li {
+      display: block;
+      width: 100%;
       max-width: 100%;
       overflow-wrap: anywhere;
-      word-break: break-word;
+      word-break: break-all;
     }
 
     .enunciado {
-      display: block;
-      width: 100%;
       font-size: 30px;
       line-height: 1.4;
       margin: 0 0 22px;
@@ -265,12 +257,11 @@
     #listaOpciones {
       display: block;
       width: 100%;
-      min-width: 0;
     }
 
     .opcion {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: 32px minmax(0, 1fr);
       align-items: start;
       gap: 14px;
       width: 100%;
@@ -286,12 +277,6 @@
       transition: background 0.15s, border-color 0.15s;
     }
 
-    .opcion > span {
-      display: block;
-      min-width: 0;
-      max-width: 100%;
-    }
-
     .opcion:hover {
       background: #f9fafb;
       border-color: #9ca3af;
@@ -300,7 +285,7 @@
     .opcion input[type="radio"] {
       margin-top: 7px;
       transform: scale(1.65);
-      flex-shrink: 0;
+      justify-self: center;
     }
 
     .opcion.es-correcta {
@@ -317,7 +302,6 @@
       display: flex;
       gap: 12px;
       margin-top: 16px;
-      min-width: 0;
     }
 
     .fila-navegacion button {
@@ -367,14 +351,12 @@
     }
 
     .feedback {
-      width: 100%;
       margin-top: 16px;
       padding: 18px 24px;
       border-radius: 12px;
       font-size: 25px;
       line-height: 1.45;
       min-height: 68px;
-      display: block;
       overflow-x: clip;
     }
 
@@ -402,7 +384,6 @@
     }
 
     .lista-final {
-      width: 100%;
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -757,7 +738,7 @@
         opcionesHtml += `
           <label class="opcion ${claseExtra}" data-idx="${j}">
             <input type="radio" name="opcionActual" value="${j}" ${checkedAttr} ${disabledAttr}>
-            <span><strong>${j + 1}.</strong> ${escapeHtml(op)}</span>
+            <div class="texto-opcion"><strong>${j + 1}.</strong> ${escapeHtml(op)}</div>
           </label>
         `;
       });
