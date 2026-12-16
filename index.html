@@ -40,7 +40,7 @@
       margin: 0 auto;
       padding: 24px 16px 72px;
       line-height: 1.55;
-      font-size: 22px;
+      font-size: 21px;
       overflow-x: clip;
     }
 
@@ -242,13 +242,11 @@
       max-width: 100%;
     }
 
-    /* Opción 1: por defecto la palabra se mantiene íntegra y baja entera a la siguiente línea */
     .palabra {
       display: inline;
       white-space: nowrap;
     }
 
-    /* Opción 2 (else): solo si la palabra es más ancha que el contenedor disponible, se parte y se resalta en azul */
     .palabra.partir-palabra,
     .enunciado .palabra.partir-palabra,
     .texto-opcion .palabra.partir-palabra,
@@ -410,41 +408,63 @@
       overflow-wrap: break-word;
     }
 
-    /* Lluvia de billetes durante 1 segundo cada 10 aciertos */
+    /* Lluvia de billetes CSS/HTML durante 1 segundo cada 10 aciertos */
     .lluvia-billetes {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
       overflow: hidden;
-      z-index: 9999;
+      z-index: 2147483647;
     }
 
     .billete {
-      position: absolute;
-      top: -60px;
-      font-size: 38px;
-      line-height: 1;
+      position: fixed;
+      top: -50px;
+      width: 54px;
+      height: 28px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+      border: 2px solid #bbf7d0;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       user-select: none;
-      will-change: transform, opacity;
-      animation: caerBillete 1s linear forwards;
+      will-change: transform, top, opacity;
+      animation-name: caerBillete;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+    }
+
+    .billete.euro {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      border-color: #bfdbfe;
     }
 
     @keyframes caerBillete {
       0% {
-        transform: translate3d(0, -40px, 0) rotate(var(--rot-ini, -15deg));
+        top: -45px;
+        transform: translateX(0) rotate(var(--rot-ini, -15deg));
         opacity: 1;
       }
-      80% {
+      85% {
         opacity: 1;
       }
       100% {
-        transform: translate3d(var(--deriva-x, 24px), calc(100vh + 60px), 0) rotate(var(--rot-fin, 35deg));
+        top: 104vh;
+        transform: translateX(var(--deriva-x, 24px)) rotate(var(--rot-fin, 35deg));
         opacity: 0;
       }
     }
 
     @media (max-width: 600px) {
-      body { padding: 18px 12px 64px; font-size: 21px; }
+      body { padding: 18px 12px 64px; font-size: 20px; }
       h1 { font-size: 32px; }
       .meta { font-size: 16px; padding: 6px 12px; }
       .etiqueta-repaso { font-size: 14px; padding: 5px 10px; }
@@ -454,7 +474,7 @@
       button { font-size: 23px; padding: 18px 16px; }
       button.btn-flecha { font-size: 19px; padding: 15px 10px; }
       .feedback { font-size: 21px; padding: 16px 18px; }
-      .billete { font-size: 32px; }
+      .billete { width: 46px; height: 24px; font-size: 13px; }
     }
   </style>
 </head>
@@ -522,20 +542,20 @@
       capa.id = "lluviaBilletes";
       capa.className = "lluvia-billetes";
 
-      const emojis = ["💵", "💶", "💸"];
-      const cantidad = 26;
+      const cantidad = 28;
 
       for (let i = 0; i < cantidad; i++) {
-        const billete = document.createElement("span");
-        billete.className = "billete";
-        billete.textContent = emojis[i % emojis.length];
+        const billete = document.createElement("div");
+        const esEuro = i % 2 === 1;
+        billete.className = esEuro ? "billete euro" : "billete";
+        billete.textContent = esEuro ? "€" : "$";
 
-        const leftPct = Math.random() * 94;
-        const delayMs = Math.random() * 220;
+        const leftPct = Math.random() * 90 + 2;
+        const delayMs = Math.random() * 200;
         const duracionMs = Math.max(650, 1000 - delayMs);
-        const rotIni = `${Math.floor(Math.random() * 50 - 25)}deg`;
-        const rotFin = `${Math.floor(Math.random() * 140 - 70)}deg`;
-        const derivaX = `${Math.floor(Math.random() * 90 - 45)}px`;
+        const rotIni = `${Math.floor(Math.random() * 40 - 20)}deg`;
+        const rotFin = `${Math.floor(Math.random() * 120 - 60)}deg`;
+        const derivaX = `${Math.floor(Math.random() * 80 - 40)}px`;
 
         billete.style.left = `${leftPct}%`;
         billete.style.animationDelay = `${delayMs}ms`;
