@@ -242,15 +242,20 @@
     }
 
     .enunciado,
+    .enunciado strong,
     .opcion,
     .opcion span,
+    .opcion strong,
     .feedback,
+    .feedback strong,
     .lista-final,
-    .lista-final li {
+    .lista-final li,
+    .lista-final strong {
       min-width: 0;
       max-width: 100%;
       overflow-wrap: anywhere;
       word-break: break-all;
+      white-space: normal;
     }
 
     .enunciado {
@@ -262,6 +267,7 @@
     }
 
     #listaOpciones {
+      display: block;
       width: 100%;
       min-width: 0;
     }
@@ -282,10 +288,11 @@
       transition: background 0.15s, border-color 0.15s;
     }
 
-    .opcion span {
+    .opcion > span {
       display: block;
-      flex: 1 1 0;
-      width: 0;
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .opcion:hover {
@@ -370,10 +377,7 @@
       font-size: 25px;
       line-height: 1.45;
       min-height: 68px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
+      display: block;
       overflow-x: clip;
     }
 
