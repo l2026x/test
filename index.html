@@ -55,7 +55,7 @@
       letter-spacing: -0.02em;
       line-height: 1.2;
       overflow-wrap: anywhere;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     .subtitulo {
@@ -63,7 +63,7 @@
       color: var(--muted);
       font-size: 24px;
       overflow-wrap: anywhere;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     .barra-archivo {
@@ -100,7 +100,7 @@
       font-size: 22px;
       min-width: 0;
       overflow-wrap: anywhere;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     details {
@@ -242,20 +242,16 @@
     }
 
     .enunciado,
-    .enunciado strong,
-    .opcion,
-    .opcion span,
-    .opcion strong,
+    .enunciado *,
+    .opcion *,
     .feedback,
-    .feedback strong,
+    .feedback *,
     .lista-final,
-    .lista-final li,
-    .lista-final strong {
+    .lista-final * {
       min-width: 0;
       max-width: 100%;
       overflow-wrap: anywhere;
-      word-break: break-all;
-      white-space: normal;
+      word-break: break-word;
     }
 
     .enunciado {
@@ -273,10 +269,12 @@
     }
 
     .opcion {
-      display: flex;
-      align-items: flex-start;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
       gap: 14px;
       width: 100%;
+      max-width: 100%;
       padding: 18px;
       margin: 12px 0;
       border: 2px solid var(--border);
@@ -290,7 +288,6 @@
 
     .opcion > span {
       display: block;
-      flex: 1 1 auto;
       min-width: 0;
       max-width: 100%;
     }
@@ -899,20 +896,20 @@
 
       zona.innerHTML = `
         <div class="tarjeta">
-          <h2 style="margin-top:0; font-size:32px; overflow-wrap:anywhere; word-break:break-all;">¡Has completado todas las preguntas!</h2>
-          <p style="overflow-wrap:anywhere; word-break:break-all;">
+          <h2 style="margin-top:0; font-size:32px;">¡Has completado todas las preguntas!</h2>
+          <p>
             Correctas: <span class="ok">${totalCorrectas}</span> ·
             Fallidas: <span class="ko">${totalFallidas}</span>
           </p>
-          <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a; overflow-wrap:anywhere; word-break:break-all;">
+          <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a;">
             Se ha generado el archivo <strong>preguntas-segunda-ronda.txt</strong> con las preguntas de la segunda ronda.
           </p>
           <button type="button" class="secundario" onclick="descargarTxtSegundaRonda()">Descargar preguntas-segunda-ronda.txt</button>
 
-          <h3 style="font-size:26px; margin-top:24px; overflow-wrap:anywhere; word-break:break-all;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
+          <h3 style="font-size:26px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
           <ul class="lista-final">${itemsSegunda}</ul>
 
-          <h3 style="font-size:26px; overflow-wrap:anywhere; word-break:break-all;">Preguntas acertadas (${acertadasFinal.length}):</h3>
+          <h3 style="font-size:26px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
           <ul class="lista-final">${itemsCorrectos}</ul>
           <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
         </div>
