@@ -22,13 +22,14 @@
       --radius: 14px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html {
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -40,10 +41,12 @@
       padding: 24px 16px 72px;
       line-height: 1.55;
       font-size: 24px;
+      overflow-x: clip;
     }
 
     .cabecera {
       margin-bottom: 24px;
+      min-width: 0;
     }
 
     h1 {
@@ -51,12 +54,16 @@
       margin: 0 0 10px;
       letter-spacing: -0.02em;
       line-height: 1.2;
+      overflow-wrap: anywhere;
+      word-break: break-all;
     }
 
     .subtitulo {
       margin: 0;
       color: var(--muted);
       font-size: 24px;
+      overflow-wrap: anywhere;
+      word-break: break-all;
     }
 
     .barra-archivo {
@@ -67,6 +74,9 @@
       margin-bottom: 22px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
       font-size: 24px;
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     .fila-archivo {
@@ -75,6 +85,7 @@
       align-items: center;
       gap: 14px;
       margin-top: 14px;
+      min-width: 0;
     }
 
     input[type="file"] {
@@ -87,13 +98,16 @@
       margin-top: 14px;
       color: var(--muted);
       font-size: 22px;
+      min-width: 0;
       overflow-wrap: anywhere;
+      word-break: break-all;
     }
 
     details {
       margin-top: 16px;
       border-top: 1px solid var(--border);
       padding-top: 16px;
+      min-width: 0;
     }
 
     summary {
@@ -106,6 +120,7 @@
 
     textarea {
       width: 100%;
+      max-width: 100%;
       min-height: 200px;
       margin-top: 14px;
       padding: 16px;
@@ -120,7 +135,7 @@
 
     .marcador {
       display: grid;
-      grid-template-columns: repeat(2, minmax(150px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -131,6 +146,7 @@
       border-radius: 12px;
       padding: 16px 18px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      min-width: 0;
     }
 
     .stat-label {
@@ -141,6 +157,7 @@
       letter-spacing: 0.04em;
       color: var(--muted);
       margin-bottom: 4px;
+      overflow-wrap: anywhere;
     }
 
     .stat-valor {
@@ -160,6 +177,9 @@
       padding: 24px;
       margin-bottom: 20px;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     .cabecera-tarjeta {
@@ -169,6 +189,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 18px;
+      min-width: 0;
     }
 
     .meta {
@@ -179,6 +200,8 @@
       background: #eff6ff;
       padding: 7px 14px;
       border-radius: 999px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .etiqueta-repaso {
@@ -194,6 +217,7 @@
       border-radius: 999px;
       cursor: pointer;
       user-select: none;
+      max-width: 100%;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
@@ -219,22 +243,34 @@
 
     .enunciado,
     .opcion,
+    .opcion span,
     .feedback,
-    .lista-final {
+    .lista-final,
+    .lista-final li {
+      min-width: 0;
+      max-width: 100%;
       overflow-wrap: anywhere;
-      word-break: break-word;
+      word-break: break-all;
     }
 
     .enunciado {
+      display: block;
+      width: 100%;
       font-size: 30px;
       line-height: 1.4;
       margin: 0 0 22px;
+    }
+
+    #listaOpciones {
+      width: 100%;
+      min-width: 0;
     }
 
     .opcion {
       display: flex;
       align-items: flex-start;
       gap: 14px;
+      width: 100%;
       padding: 18px;
       margin: 12px 0;
       border: 2px solid var(--border);
@@ -242,12 +278,14 @@
       cursor: pointer;
       font-size: 26px;
       line-height: 1.45;
+      overflow-x: clip;
       transition: background 0.15s, border-color 0.15s;
     }
 
     .opcion span {
-      min-width: 0;
-      flex: 1;
+      display: block;
+      flex: 1 1 0;
+      width: 0;
     }
 
     .opcion:hover {
@@ -275,6 +313,7 @@
       display: flex;
       gap: 12px;
       margin-top: 16px;
+      min-width: 0;
     }
 
     .fila-navegacion button {
@@ -283,6 +322,7 @@
 
     button {
       width: 100%;
+      max-width: 100%;
       padding: 18px 24px;
       font-size: 26px;
       font-weight: 700;
@@ -292,6 +332,7 @@
       border: 1px solid var(--primary);
       background: var(--primary);
       color: #fff;
+      overflow-wrap: anywhere;
       transition: background 0.15s, opacity 0.15s;
     }
 
@@ -315,12 +356,14 @@
     }
 
     button.btn-flecha {
-      flex: 1;
+      flex: 1 1 0;
+      min-width: 0;
       padding: 16px 14px;
       font-size: 23px;
     }
 
     .feedback {
+      width: 100%;
       margin-top: 16px;
       padding: 18px 24px;
       border-radius: 12px;
@@ -331,6 +374,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 8px;
+      overflow-x: clip;
     }
 
     .feedback.ok-box {
@@ -352,15 +396,19 @@
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     .lista-final {
+      width: 100%;
       background: #f9fafb;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 18px 18px 40px;
       margin: 16px 0 22px;
       font-size: 24px;
+      overflow-x: clip;
     }
 
     .lista-final li {
@@ -847,20 +895,20 @@
 
       zona.innerHTML = `
         <div class="tarjeta">
-          <h2 style="margin-top:0; font-size:32px;">¡Has completado todas las preguntas!</h2>
-          <p>
+          <h2 style="margin-top:0; font-size:32px; overflow-wrap:anywhere; word-break:break-all;">¡Has completado todas las preguntas!</h2>
+          <p style="overflow-wrap:anywhere; word-break:break-all;">
             Correctas: <span class="ok">${totalCorrectas}</span> ·
             Fallidas: <span class="ko">${totalFallidas}</span>
           </p>
-          <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a;">
+          <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a; overflow-wrap:anywhere; word-break:break-all;">
             Se ha generado el archivo <strong>preguntas-segunda-ronda.txt</strong> con las preguntas de la segunda ronda.
           </p>
           <button type="button" class="secundario" onclick="descargarTxtSegundaRonda()">Descargar preguntas-segunda-ronda.txt</button>
 
-          <h3 style="font-size:26px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
+          <h3 style="font-size:26px; margin-top:24px; overflow-wrap:anywhere; word-break:break-all;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
           <ul class="lista-final">${itemsSegunda}</ul>
 
-          <h3 style="font-size:26px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
+          <h3 style="font-size:26px; overflow-wrap:anywhere; word-break:break-all;">Preguntas acertadas (${acertadasFinal.length}):</h3>
           <ul class="lista-final">${itemsCorrectos}</ul>
           <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
         </div>
