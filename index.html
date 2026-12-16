@@ -249,7 +249,11 @@
     }
 
     /* Opción 2 (else): solo si la palabra es más ancha que el contenedor disponible, se parte y se resalta en azul */
-    .palabra.partir-palabra {
+    .palabra.partir-palabra,
+    .enunciado .palabra.partir-palabra,
+    .texto-opcion .palabra.partir-palabra,
+    .feedback .palabra.partir-palabra,
+    .lista-final li .palabra.partir-palabra {
       white-space: normal;
       overflow-wrap: anywhere;
       word-break: break-word;
@@ -501,7 +505,6 @@
       const palabras = contenedor.querySelectorAll(".palabra");
       if (palabras.length === 0) return;
 
-      // Primero quitamos la clase para medir el ancho natural de cada palabra sin partirla
       palabras.forEach(el => el.classList.remove("partir-palabra"));
 
       const estilosContenedor = getComputedStyle(contenedor);
@@ -512,10 +515,8 @@
       if (anchoDisponible <= 0) return;
 
       palabras.forEach(el => {
-        // getBoundingClientRect().width mide la palabra completa en una sola línea (white-space: nowrap)
         const anchoPalabra = el.getBoundingClientRect().width;
         if (anchoPalabra > anchoDisponible + 0.5) {
-          // Else: ni siquiera cabe entera en la línea siguiente -> se parte y se resalta en azul
           el.classList.add("partir-palabra");
         }
       });
@@ -524,6 +525,14 @@
     function ajustarTodasLasPalabras(raiz = document) {
       const contenedores = raiz.querySelectorAll(".enunciado, .texto-opcion, .feedback, .lista-final li");
       contenedores.forEach(ajustarPalabrasEnContenedor);
+    }
+
+    function programarAjustePalabras(raiz = document) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          ajustarTodasLasPalabras(raiz);
+        });
+      });
     }
 
     let timerResize = null;
@@ -840,7 +849,7 @@
         </div>
       `;
 
-      ajustarTodasLasPalabras(zona);
+      programarAjustePalabras(zona);
     }
 
     function responderPregunta() {
@@ -853,7 +862,7 @@
       if (!marcada) {
         if (aviso) {
           aviso.innerHTML = `<div class="feedback ko-box">Selecciona una opción antes de responder.</div>`;
-          ajustarTodasLasPalabras(aviso);
+          programarAjustePalabras(aviso);
         }
         return;
       }
@@ -957,7 +966,7 @@
         </div>
       `;
 
-      ajustarTodasLasPalabras(zona);
+      programarAjustePalabras(zona);
     }
   </script>
 </body>
