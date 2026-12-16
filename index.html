@@ -242,12 +242,16 @@
       max-width: 100%;
     }
 
-    /* 1. Baja entera a la línea siguiente si no cabe en la actual.
-       2. Si en la línea siguiente tampoco cabe por superar el ancho, se parte. */
+    /* Opción 1: por defecto la palabra se mantiene íntegra y baja entera a la siguiente línea */
     .palabra {
-      display: inline-block;
-      max-width: 100%;
-      overflow-wrap: break-word;
+      display: inline;
+      white-space: nowrap;
+    }
+
+    /* Opción 2 (else): solo si la palabra es más ancha que el contenedor disponible, se parte */
+    .palabra.partir-palabra {
+      white-space: normal;
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
@@ -490,6 +494,46 @@
         })
         .join("");
     }
+
+    function obtenerContenedorDePalabra(spanPalabra) {
+      return spanPalabra.closest(".enunciado, .texto-opcion, .feedback, .lista-final li") || spanPalabra.parentElement;
+    }
+
+    function ajustarPalabrasEnContenedor(contenedor) {
+      if (!contenedor) return;
+      const palabras = contenedor.querySelectorAll(".palabra");
+      if (palabras.length === 0) return;
+
+      // Primero quitamos la clase para medir el ancho natural de cada palabra sin partirla
+      palabras.forEach(el => el.classList.remove("partir-palabra"));
+
+      const estilosContenedor = getComputedStyle(contenedor);
+      const paddingIzq = parseFloat(estilosContenedor.paddingLeft) || 0;
+      const paddingDer = parseFloat(estilosContenedor.paddingRight) || 0;
+      const anchoDisponible = contenedor.clientWidth - paddingIzq - paddingDer;
+
+      if (anchoDisponible <= 0) return;
+
+      palabras.forEach(el => {
+        // getBoundingClientRect().width mide la palabra completa en una sola línea (white-space: nowrap)
+        const anchoPalabra = el.getBoundingClientRect().width;
+        if (anchoPalabra > anchoDisponible + 0.5) {
+          // Else: ni siquiera cabe entera en la línea siguiente -> se parte
+          el.classList.add("partir-palabra");
+        }
+      });
+    }
+
+    function ajustarTodasLasPalabras(raiz = document) {
+      const contenedores = raiz.querySelectorAll(".enunciado, .texto-opcion, .feedback, .lista-final li");
+      contenedores.forEach(ajustarPalabrasEnContenedor);
+    }
+
+    let timerResize = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(timerResize);
+      timerResize = setTimeout(() => ajustarTodasLasPalabras(), 80);
+    });
 
     function procesarTextoCargado(texto, origen) {
       const etiqueta = document.getElementById("nombreArchivo");
@@ -798,6 +842,8 @@
           </div>
         </div>
       `;
+
+      ajustarTodasLasPalabras(zona);
     }
 
     function responderPregunta() {
@@ -810,6 +856,7 @@
       if (!marcada) {
         if (aviso) {
           aviso.innerHTML = `<div class="feedback ko-box">Selecciona una opción antes de responder.</div>`;
+          ajustarTodasLasPalabras(aviso);
         }
         return;
       }
@@ -912,6 +959,8 @@
           <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
         </div>
       `;
+
+      ajustarTodasLasPalabras(zona);
     }
   </script>
 </body>
