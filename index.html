@@ -88,6 +88,25 @@
       max-width: 100%;
     }
 
+    .fila-orden {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .fila-orden select {
+      font: inherit;
+      font-size: 20px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      max-width: 100%;
+    }
+
     #nombreArchivo {
       display: block;
       margin-top: 14px;
@@ -489,6 +508,13 @@
     <div class="fila-archivo">
       <input type="file" id="archivoTest" accept=".txt,text/plain,*/*" />
     </div>
+    <div class="fila-orden">
+      <label for="ordenPreguntas"><strong>Orden de las preguntas:</strong></label>
+      <select id="ordenPreguntas">
+        <option value="archivo">En el mismo orden del archivo .txt</option>
+        <option value="aleatorio" selected>En orden aleatorio</option>
+      </select>
+    </div>
     <span id="nombreArchivo">Ningún archivo seleccionado</span>
 
     <details>
@@ -521,6 +547,7 @@
 
   <script>
     let todasLasPreguntas = [];
+    let ordenPreguntas = "aleatorio";
     let rondaActual = 1;
     let colaRonda = [];
     let historialRonda = [];
@@ -763,11 +790,14 @@
     }
 
     function prepararRonda(lista) {
-      const mezcladas = barajarLista(lista);
-      return mezcladas.map(p => barajarOpciones(p));
+      const ordenadas = ordenPreguntas === "archivo"
+        ? [...lista]
+        : barajarLista(lista);
+      return ordenadas.map(p => barajarOpciones(p));
     }
 
     function iniciarJuego() {
+      ordenPreguntas = document.getElementById("ordenPreguntas").value;
       rondaActual = 1;
       colaRonda = prepararRonda(todasLasPreguntas);
       historialRonda = [];
