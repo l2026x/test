@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -44,9 +45,7 @@
       overflow-x: clip;
     }
 
-    .cabecera {
-      margin-bottom: 24px;
-    }
+    .cabecera { margin-bottom: 24px; }
 
     h1 {
       font-size: 38px;
@@ -333,9 +332,7 @@
       margin-top: 16px;
     }
 
-    .fila-navegacion button {
-      margin-top: 0;
-    }
+    .fila-navegacion button { margin-top: 0; }
 
     button {
       width: 100%;
@@ -353,9 +350,7 @@
       transition: background 0.15s, opacity 0.15s;
     }
 
-    button:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
+    button:hover:not(:disabled) { background: var(--primary-hover); }
 
     button:disabled {
       opacity: 0.4;
@@ -368,9 +363,7 @@
       border-color: #9ca3af;
     }
 
-    button.secundario:hover:not(:disabled) {
-      background: #f9fafb;
-    }
+    button.secundario:hover:not(:disabled) { background: #f9fafb; }
 
     button.btn-flecha {
       flex: 1 1 0;
@@ -437,7 +430,6 @@
       overflow-wrap: break-word;
     }
 
-    /* Lluvia de billetes CSS/HTML durante 2 segundos cada 10 aciertos */
     .lluvia-billetes {
       position: fixed;
       top: 0;
@@ -482,9 +474,7 @@
         transform: translateX(0) rotate(var(--rot-ini, -12deg));
         opacity: 1;
       }
-      88% {
-        opacity: 1;
-      }
+      88% { opacity: 1; }
       100% {
         top: 104vh;
         transform: translateX(var(--deriva-x, 16px)) rotate(var(--rot-fin, 25deg));
@@ -508,622 +498,729 @@
   </style>
 </head>
 <body>
-  <header class="cabecera">
-    <h1>Test de Preguntas (Una a Una)</h1>
-    <p class="subtitulo">Repasa por rondas hasta acertar todas las preguntas.</p>
-  </header>
 
-  <section class="barra-archivo">
-    <label for="archivoTest"><strong>Selecciona tu archivo (.txt):</strong></label>
-    <div class="fila-archivo">
-      <input type="file" id="archivoTest" accept=".txt,text/plain,*/*" />
-    </div>
-    <div class="fila-orden">
-      <label for="ordenPreguntas"><strong>Orden de las preguntas:</strong></label>
-      <select id="ordenPreguntas">
-        <option value="archivo">En el mismo orden del archivo .txt</option>
-        <option value="aleatorio" selected>En orden aleatorio</option>
-      </select>
-    </div>
-    <span id="nombreArchivo">Ningún archivo seleccionado</span>
+<header class="cabecera">
+  <h1>Test de Preguntas (Una a Una)</h1>
+  <p class="subtitulo">Repasa por rondas hasta acertar todas las preguntas.</p>
+</header>
 
-    <details>
-      <summary>O pega tus preguntas directamente aquí</summary>
-      <textarea id="textoPreguntas" placeholder="1. Enunciado...&#10;   1. Opción A&#10;   2. ✅ Opción correcta"></textarea>
-      <button type="button" class="secundario" onclick="cargarDesdeTextarea()">Cargar desde texto</button>
-    </details>
-  </section>
-
-  <div class="marcador" id="marcador" style="display:none;">
-    <div class="stat">
-      <span class="stat-label">Ronda</span>
-      <span class="stat-valor" id="numRonda">1</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Correctas</span>
-      <span class="stat-valor ok" id="cntCorrectas">0</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Fallidas</span>
-      <span class="stat-valor ko" id="cntFallidas">0</span>
-    </div>
-    <div class="stat">
-      <span class="stat-label">Pendientes</span>
-      <span class="stat-valor" id="cntRestantes">0</span>
-    </div>
+<section class="barra-archivo">
+  <label for="archivoTest"><strong>Selecciona tu archivo (.txt):</strong></label>
+  <div class="fila-archivo">
+    <input type="file" id="archivoTest" accept=".txt,text/plain,*/*" />
   </div>
 
-  <main id="zonaTest"></main>
+  <div class="fila-orden">
+    <label for="ordenPreguntas"><strong>Orden de las preguntas:</strong></label>
+    <select id="ordenPreguntas">
+      <option value="archivo">En el mismo orden del archivo .txt</option>
+      <option value="aleatorio" selected>En orden aleatorio</option>
+    </select>
+  </div>
 
-  <script>
-    let todasLasPreguntas = [];
-    let ordenPreguntas = "aleatorio";
-    let rondaActual = 1;
-    let colaRonda = [];
-    let historialRonda = [];
-    let indiceHistorial = -1;
-    let siguienteRondaCola = [];
-    let preguntasSegundaRonda = [];
-    let acertadasFinal = [];
-    let totalCorrectas = 0;
-    let totalFallidas = 0;
-    let descargaRealizada = false;
-    let temporizadorLluvia = null;
+  <span id="nombreArchivo">Ningún archivo seleccionado</span>
 
-    function lanzarLluviaBilletes() {
-      const anterior = document.getElementById("lluviaBilletes");
-      if (anterior) anterior.remove();
-      if (temporizadorLluvia) clearTimeout(temporizadorLluvia);
+  <details>
+    <summary>O pega tus preguntas directamente aquí</summary>
+    <textarea id="textoPreguntas" placeholder="1. Enunciado...
+   1. Opción A
+   2. ✅ Opción correcta
+   3. 💡 Explicación de la respuesta"></textarea>
+    <button type="button" class="secundario" onclick="cargarDesdeTextarea()">Cargar desde texto</button>
+  </details>
+</section>
 
-      const capa = document.createElement("div");
-      capa.id = "lluviaBilletes";
-      capa.className = "lluvia-billetes";
+<div class="marcador" id="marcador" style="display:none;">
+  <div class="stat">
+    <span class="stat-label">Ronda</span>
+    <span class="stat-valor" id="numRonda">1</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Correctas</span>
+    <span class="stat-valor ok" id="cntCorrectas">0</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Fallidas</span>
+    <span class="stat-valor ko" id="cntFallidas">0</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Pendientes</span>
+    <span class="stat-valor" id="cntRestantes">0</span>
+  </div>
+</div>
 
-      // Repartimos en columnas separadas para reducir solapes entre billetes grandes
-      const columnas = 8;
-      const filasPorColumna = 2;
-      const cantidad = columnas * filasPorColumna;
-      const duracionTotalMs = 2000;
+<main id="zonaTest"></main>
 
-      for (let i = 0; i < cantidad; i++) {
-        const col = i % columnas;
-        const fila = Math.floor(i / columnas);
+<script>
+let todasLasPreguntas = [];
+let ordenPreguntas = "aleatorio";
+let rondaActual = 1;
+let colaRonda = [];
+let historialRonda = [];
+let indiceHistorial = -1;
+let siguienteRondaCola = [];
+let preguntasSegundaRonda = [];
+let acertadasFinal = [];
+let totalCorrectas = 0;
+let totalFallidas = 0;
+let descargaRealizada = false;
+let temporizadorLluvia = null;
 
-        const billete = document.createElement("div");
-        const esEuro = i % 2 === 1;
-        billete.className = esEuro ? "billete euro" : "billete";
-        billete.textContent = esEuro ? "€" : "$";
+function lanzarLluviaBilletes() {
+  const anterior = document.getElementById("lluviaBilletes");
+  if (anterior) anterior.remove();
+  if (temporizadorLluvia) clearTimeout(temporizadorLluvia);
 
-        const anchoCarril = 88 / columnas;
-        const jitterX = (Math.random() - 0.5) * (anchoCarril * 0.35);
-        const leftPct = Math.min(90, Math.max(2, 3 + col * anchoCarril + anchoCarril * 0.35 + jitterX));
+  const capa = document.createElement("div");
+  capa.id = "lluviaBilletes";
+  capa.className = "lluvia-billetes";
 
-        const delayMs = fila * 520 + col * 90 + Math.random() * 140;
-        const duracionMs = Math.max(950, duracionTotalMs - delayMs);
-        const rotIni = `${Math.floor(Math.random() * 24 - 12)}deg`;
-        const rotFin = `${Math.floor(Math.random() * 60 - 30)}deg`;
-        const derivaX = `${Math.floor(Math.random() * 36 - 18)}px`;
+  const columnas = 8;
+  const filasPorColumna = 2;
+  const cantidad = columnas * filasPorColumna;
+  const duracionTotalMs = 2000;
 
-        billete.style.left = `${leftPct}%`;
-        billete.style.animationDelay = `${delayMs}ms`;
-        billete.style.animationDuration = `${duracionMs}ms`;
-        billete.style.setProperty("--rot-ini", rotIni);
-        billete.style.setProperty("--rot-fin", rotFin);
-        billete.style.setProperty("--deriva-x", derivaX);
+  for (let i = 0; i < cantidad; i++) {
+    const col = i % columnas;
+    const fila = Math.floor(i / columnas);
 
-        capa.appendChild(billete);
+    const billete = document.createElement("div");
+    const esEuro = i % 2 === 1;
+    billete.className = esEuro ? "billete euro" : "billete";
+    billete.textContent = esEuro ? "€" : "$";
+
+    const anchoCarril = 88 / columnas;
+    const jitterX = (Math.random() - 0.5) * (anchoCarril * 0.35);
+    const leftPct = Math.min(90, Math.max(2, 3 + col * anchoCarril + anchoCarril * 0.35 + jitterX));
+
+    const delayMs = fila * 520 + col * 90 + Math.random() * 140;
+    const duracionMs = Math.max(950, duracionTotalMs - delayMs);
+    const rotIni = `${Math.floor(Math.random() * 24 - 12)}deg`;
+    const rotFin = `${Math.floor(Math.random() * 60 - 30)}deg`;
+    const derivaX = `${Math.floor(Math.random() * 36 - 18)}px`;
+
+    billete.style.left = `${leftPct}%`;
+    billete.style.animationDelay = `${delayMs}ms`;
+    billete.style.animationDuration = `${duracionMs}ms`;
+    billete.style.setProperty("--rot-ini", rotIni);
+    billete.style.setProperty("--rot-fin", rotFin);
+    billete.style.setProperty("--deriva-x", derivaX);
+
+    capa.appendChild(billete);
+  }
+
+  document.body.appendChild(capa);
+
+  temporizadorLluvia = setTimeout(() => {
+    capa.remove();
+    temporizadorLluvia = null;
+  }, duracionTotalMs + 60);
+}
+
+function escapeHtml(texto) {
+  return String(texto ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function envolverPalabras(texto) {
+  return String(texto ?? "")
+    .split(/(\s+)/)
+    .filter(parte => parte !== "")
+    .map(parte => {
+      if (/^\s+$/.test(parte)) return escapeHtml(parte);
+      return `<span class="palabra">${escapeHtml(parte)}</span>`;
+    })
+    .join("");
+}
+
+function ajustarPalabrasEnContenedor(contenedor) {
+  if (!contenedor) return;
+
+  const palabras = contenedor.querySelectorAll(".palabra");
+  if (palabras.length === 0) return;
+
+  palabras.forEach(el => el.classList.remove("partir-palabra"));
+
+  const estilosContenedor = getComputedStyle(contenedor);
+  const paddingIzq = parseFloat(estilosContenedor.paddingLeft) || 0;
+  const paddingDer = parseFloat(estilosContenedor.paddingRight) || 0;
+  const anchoDisponible = contenedor.clientWidth - paddingIzq - paddingDer;
+
+  if (anchoDisponible <= 0) return;
+
+  palabras.forEach(el => {
+    if (el.getBoundingClientRect().width > anchoDisponible + 0.5) {
+      el.classList.add("partir-palabra");
+    }
+  });
+}
+
+function ajustarTodasLasPalabras(raiz = document) {
+  const contenedores = raiz.querySelectorAll(".enunciado, .texto-opcion, .feedback, .lista-final li");
+  contenedores.forEach(ajustarPalabrasEnContenedor);
+}
+
+function programarAjustePalabras(raiz = document) {
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => ajustarTodasLasPalabras(raiz));
+  });
+}
+
+let timerResize = null;
+
+window.addEventListener("resize", () => {
+  clearTimeout(timerResize);
+  timerResize = setTimeout(() => ajustarTodasLasPalabras(), 80);
+});
+
+function procesarTextoCargado(texto, origen) {
+  const etiqueta = document.getElementById("nombreArchivo");
+  todasLasPreguntas = parsearTexto(texto);
+
+  etiqueta.textContent = `${origen} — ${todasLasPreguntas.length} preguntas cargadas`;
+
+  if (todasLasPreguntas.length === 0) {
+    document.getElementById("marcador").style.display = "none";
+    document.getElementById("zonaTest").innerHTML =
+      `<div class="tarjeta"><p class="ko" style="margin:0;">No se detectaron preguntas válidas. Revisa el formato y la marca ✅.</p></div>`;
+    return;
+  }
+
+  iniciarJuego();
+}
+
+document.getElementById("archivoTest").addEventListener("change", async (event) => {
+  const archivo = event.target.files[0];
+  const etiqueta = document.getElementById("nombreArchivo");
+
+  if (!archivo) {
+    etiqueta.textContent = "Ningún archivo seleccionado";
+    return;
+  }
+
+  const texto = await archivo.text();
+  procesarTextoCargado(texto, `Archivo: ${archivo.name}`);
+});
+
+function cargarDesdeTextarea() {
+  const texto = document.getElementById("textoPreguntas").value;
+  procesarTextoCargado(texto, "Texto pegado");
+}
+
+function guardarSiValida(lista, preg) {
+  if (preg && preg.enunciado && preg.opciones.length >= 2 && preg.correcta !== null) {
+    lista.push(preg);
+  }
+}
+
+function agregarOpcion(pregunta, rawTexto) {
+  const contenido = rawTexto.trim();
+  if (!contenido) return;
+
+  // NUEVA FUNCIONALIDAD:
+  // El símbolo 💡 identifica una explicación.
+  // Se guarda en el campo explicacion y nunca como opción de respuesta.
+  if (contenido.startsWith("💡")) {
+    pregunta.explicacion = contenido.replace(/^💡\s*/, "").trim();
+    return;
+  }
+
+  const esCorrecta = contenido.startsWith("✅");
+  const textoLimpio = esCorrecta
+    ? contenido.replace(/^✅\s*/, "").trim()
+    : contenido;
+
+  if (!textoLimpio) return;
+
+  const idx = pregunta.opciones.length;
+  pregunta.opciones.push(textoLimpio);
+
+  if (esCorrecta) pregunta.correcta = idx;
+}
+
+function parsearTexto(texto) {
+  const lineas = texto
+    .split(/\r?\n/)
+    .filter(l => l.trim() !== "");
+
+  const preguntas = [];
+  let actual = null;
+  let idContador = 1;
+
+  for (const linea of lineas) {
+    const tieneSangria = /^\s+/.test(linea);
+    const matchInciso = linea.match(/^\s+\d+\.\s+(.*)$/);
+    const matchPregunta = linea.match(/^\d{1,3}\.\s+(.*)$/);
+    const matchExplicacion = linea.match(/^\s*(?:explicaci[oó]n)\s*:\s*(.*)$/i);
+
+    // Se mantiene compatibilidad con el formato antiguo.
+    if (matchExplicacion && actual) {
+      actual.explicacion = matchExplicacion[1].trim();
+      continue;
+    }
+
+    if (matchInciso && actual) {
+      agregarOpcion(actual, matchInciso[1]);
+      continue;
+    }
+
+    if (matchPregunta && !tieneSangria) {
+      const contenido = matchPregunta[1].trim();
+
+      if (actual && actual.opciones.length >= 2) {
+        guardarSiValida(preguntas, actual);
+
+        const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
+
+        actual = textoEnunciado
+          ? {
+              id: idContador++,
+              enunciado: textoEnunciado,
+              opciones: [],
+              correcta: null,
+              explicacion: ""
+            }
+          : null;
+
+      } else if (!actual) {
+        const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
+
+        actual = textoEnunciado
+          ? {
+              id: idContador++,
+              enunciado: textoEnunciado,
+              opciones: [],
+              correcta: null,
+              explicacion: ""
+            }
+          : null;
+
+      } else {
+        agregarOpcion(actual, contenido);
       }
+    }
+  }
 
-      document.body.appendChild(capa);
+  guardarSiValida(preguntas, actual);
+  return preguntas;
+}
 
-      temporizadorLluvia = setTimeout(() => {
-        capa.remove();
-        temporizadorLluvia = null;
-      }, duracionTotalMs + 60);
+function barajarLista(array) {
+  const copia = [...array];
+
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+
+  return copia;
+}
+
+function barajarOpciones(pregunta) {
+  const textoCorrecto = pregunta.opciones[pregunta.correcta];
+  const copia = barajarLista(pregunta.opciones);
+
+  return {
+    ...pregunta,
+    opciones: copia,
+    correcta: copia.indexOf(textoCorrecto)
+  };
+}
+
+function prepararRonda(lista) {
+  const ordenadas = ordenPreguntas === "archivo"
+    ? [...lista]
+    : barajarLista(lista);
+
+  return ordenadas.map(p => barajarOpciones(p));
+}
+
+function iniciarJuego() {
+  ordenPreguntas = document.getElementById("ordenPreguntas").value;
+  rondaActual = 1;
+  colaRonda = prepararRonda(todasLasPreguntas);
+  historialRonda = [];
+  indiceHistorial = -1;
+  siguienteRondaCola = [];
+  preguntasSegundaRonda = [];
+  acertadasFinal = [];
+  totalCorrectas = 0;
+  totalFallidas = 0;
+  descargaRealizada = false;
+
+  document.getElementById("marcador").style.display = "grid";
+  cargarSiguienteEnHistorial();
+}
+
+function contarPendientesRonda() {
+  const noRespondidaEnHistorial = historialRonda.some(item => !item.respondida) ? 1 : 0;
+  return colaRonda.length + noRespondidaEnHistorial;
+}
+
+function actualizarMarcador() {
+  document.getElementById("numRonda").textContent = rondaActual;
+  document.getElementById("cntCorrectas").textContent = totalCorrectas;
+  document.getElementById("cntFallidas").textContent = totalFallidas;
+  document.getElementById("cntRestantes").textContent = contarPendientesRonda();
+}
+
+function encolarSiguienteRonda(pregunta, motivo) {
+  if (!siguienteRondaCola.some(item => item.id === pregunta.id)) {
+    siguienteRondaCola.push(pregunta);
+  }
+
+  if (rondaActual === 1) {
+    const existente = preguntasSegundaRonda.find(item => item.id === pregunta.id);
+
+    if (!existente) {
+      preguntasSegundaRonda.push({ ...pregunta, motivo });
+    } else if (motivo.includes("Fallida") && !existente.motivo.includes("Fallida")) {
+      existente.motivo = "Fallida + Marcada";
+    }
+  }
+}
+
+function quitarDeSiguienteRondaSiSoloMarcada(preguntaId) {
+  const idxSeg = preguntasSegundaRonda.findIndex(item => item.id === preguntaId);
+
+  if (idxSeg !== -1 && preguntasSegundaRonda[idxSeg].motivo === "Marcada para repasar") {
+    preguntasSegundaRonda.splice(idxSeg, 1);
+
+    const idxCola = siguienteRondaCola.findIndex(item => item.id === preguntaId);
+    if (idxCola !== -1) siguienteRondaCola.splice(idxCola, 1);
+  }
+}
+
+function alCambiarCheckboxRepaso() {
+  const chk = document.getElementById("chkRepasar");
+  const lbl = document.getElementById("lblRepasar");
+  const registro = historialRonda[indiceHistorial];
+
+  if (!chk || !lbl || !registro) return;
+
+  lbl.classList.toggle("activa", chk.checked);
+  registro.repasar = chk.checked;
+
+  if (registro.respondida) {
+    const p = registro.pregunta;
+    const acerto = registro.elegida === p.correcta;
+
+    if (chk.checked) {
+      encolarSiguienteRonda(p, acerto ? "Marcada para repasar" : "Fallida + Marcada");
+    } else if (acerto) {
+      quitarDeSiguienteRondaSiSoloMarcada(p.id);
     }
 
-    function escapeHtml(texto) {
-      return String(texto ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
+    renderizarPreguntaActual();
+  }
+}
 
-    function envolverPalabras(texto) {
-      return String(texto ?? "")
-        .split(/(\s+)/)
-        .filter(parte => parte !== "")
-        .map(parte => {
-          if (/^\s+$/.test(parte)) {
-            return escapeHtml(parte);
-          }
-          return `<span class="palabra">${escapeHtml(parte)}</span>`;
-        })
-        .join("");
-    }
-
-    function ajustarPalabrasEnContenedor(contenedor) {
-      if (!contenedor) return;
-      const palabras = contenedor.querySelectorAll(".palabra");
-      if (palabras.length === 0) return;
-
-      palabras.forEach(el => el.classList.remove("partir-palabra"));
-
-      const estilosContenedor = getComputedStyle(contenedor);
-      const paddingIzq = parseFloat(estilosContenedor.paddingLeft) || 0;
-      const paddingDer = parseFloat(estilosContenedor.paddingRight) || 0;
-      const anchoDisponible = contenedor.clientWidth - paddingIzq - paddingDer;
-
-      if (anchoDisponible <= 0) return;
-
-      palabras.forEach(el => {
-        const anchoPalabra = el.getBoundingClientRect().width;
-        if (anchoPalabra > anchoDisponible + 0.5) {
-          el.classList.add("partir-palabra");
-        }
-      });
-    }
-
-    function ajustarTodasLasPalabras(raiz = document) {
-      const contenedores = raiz.querySelectorAll(".enunciado, .texto-opcion, .feedback, .lista-final li");
-      contenedores.forEach(ajustarPalabrasEnContenedor);
-    }
-
-    function programarAjustePalabras(raiz = document) {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          ajustarTodasLasPalabras(raiz);
-        });
-      });
-    }
-
-    let timerResize = null;
-    window.addEventListener("resize", () => {
-      clearTimeout(timerResize);
-      timerResize = setTimeout(() => ajustarTodasLasPalabras(), 80);
-    });
-
-    function procesarTextoCargado(texto, origen) {
-      const etiqueta = document.getElementById("nombreArchivo");
-      todasLasPreguntas = parsearTexto(texto);
-      etiqueta.textContent = `${origen} — ${todasLasPreguntas.length} preguntas cargadas`;
-
-      if (todasLasPreguntas.length === 0) {
-        document.getElementById("marcador").style.display = "none";
-        document.getElementById("zonaTest").innerHTML =
-          `<div class="tarjeta"><p class="ko" style="margin:0;">No se detectaron preguntas válidas. Revisa el formato y la marca ✅.</p></div>`;
-        return;
-      }
-
-      iniciarJuego();
-    }
-
-    document.getElementById("archivoTest").addEventListener("change", async (event) => {
-      const archivo = event.target.files[0];
-      const etiqueta = document.getElementById("nombreArchivo");
-
-      if (!archivo) {
-        etiqueta.textContent = "Ningún archivo seleccionado";
-        return;
-      }
-
-      const texto = await archivo.text();
-      procesarTextoCargado(texto, `Archivo: ${archivo.name}`);
-    });
-
-    function cargarDesdeTextarea() {
-      const texto = document.getElementById("textoPreguntas").value;
-      procesarTextoCargado(texto, "Texto pegado");
-    }
-
-    function guardarSiValida(lista, preg) {
-      if (preg && preg.enunciado && preg.opciones.length >= 2 && preg.correcta !== null) {
-        lista.push(preg);
-      }
-    }
-
-    function agregarOpcion(pregunta, rawTexto) {
-      const contenido = rawTexto.trim();
-      if (!contenido) return;
-      const esCorrecta = contenido.startsWith("✅");
-      const textoLimpio = esCorrecta ? contenido.replace(/^✅\s*/, "").trim() : contenido;
-      if (!textoLimpio) return;
-
-      const idx = pregunta.opciones.length;
-      pregunta.opciones.push(textoLimpio);
-      if (esCorrecta) pregunta.correcta = idx;
-    }
-
-    function parsearTexto(texto) {
-      const lineas = texto
-        .split(/\r?\n/)
-        .filter(l => l.trim() !== "");
-
-      const preguntas = [];
-      let actual = null;
-      let idContador = 1;
-
-      for (const linea of lineas) {
-        const tieneSangria = /^\s+/.test(linea);
-        const matchInciso = linea.match(/^\s+\d+\.\s+(.*)$/);
-        const matchPregunta = linea.match(/^\d{1,3}\.\s+(.*)$/);
-        const matchExplicacion = linea.match(/^\s*(?:explicaci[oó]n)\s*:\s*(.*)$/i);
-
-        if (matchExplicacion && actual) {
-          actual.explicacion = matchExplicacion[1].trim();
-          continue;
-        }
-
-        if (matchInciso && actual) {
-          agregarOpcion(actual, matchInciso[1]);
-          continue;
-        }
-
-        if (matchPregunta && !tieneSangria) {
-          const contenido = matchPregunta[1].trim();
-
-          if (actual && actual.opciones.length >= 2) {
-            guardarSiValida(preguntas, actual);
-            const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
-            actual = textoEnunciado
-              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null, explicacion: "" }
-              : null;
-          } else if (!actual) {
-            const textoEnunciado = contenido.replace(/^✅\s*/, "").trim();
-            actual = textoEnunciado
-              ? { id: idContador++, enunciado: textoEnunciado, opciones: [], correcta: null, explicacion: "" }
-              : null;
-          } else {
-            agregarOpcion(actual, contenido);
-          }
-        }
-      }
-
-      guardarSiValida(preguntas, actual);
-      return preguntas;
-    }
-
-    function barajarLista(array) {
-      const copia = [...array];
-      for (let i = copia.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copia[i], copia[j]] = [copia[j], copia[i]];
-      }
-      return copia;
-    }
-
-    function barajarOpciones(pregunta) {
-      const textoCorrecto = pregunta.opciones[pregunta.correcta];
-      const copia = barajarLista(pregunta.opciones);
-
-      return {
-        ...pregunta,
-        opciones: copia,
-        correcta: copia.indexOf(textoCorrecto)
-      };
-    }
-
-    function prepararRonda(lista) {
-      const ordenadas = ordenPreguntas === "archivo"
-        ? [...lista]
-        : barajarLista(lista);
-      return ordenadas.map(p => barajarOpciones(p));
-    }
-
-    function iniciarJuego() {
-      ordenPreguntas = document.getElementById("ordenPreguntas").value;
-      rondaActual = 1;
-      colaRonda = prepararRonda(todasLasPreguntas);
+function cargarSiguienteEnHistorial() {
+  if (colaRonda.length === 0) {
+    if (siguienteRondaCola.length > 0) {
+      rondaActual++;
+      colaRonda = prepararRonda(siguienteRondaCola);
+      siguienteRondaCola = [];
       historialRonda = [];
       indiceHistorial = -1;
-      siguienteRondaCola = [];
-      preguntasSegundaRonda = [];
-      acertadasFinal = [];
-      totalCorrectas = 0;
-      totalFallidas = 0;
-      descargaRealizada = false;
-
-      document.getElementById("marcador").style.display = "grid";
-      cargarSiguienteEnHistorial();
+    } else {
+      mostrarResumenFinal();
+      return;
     }
+  }
 
-    function contarPendientesRonda() {
-      const noRespondidaEnHistorial = historialRonda.some(item => !item.respondida) ? 1 : 0;
-      return colaRonda.length + noRespondidaEnHistorial;
-    }
+  const siguiente = colaRonda.shift();
 
-    function actualizarMarcador() {
-      document.getElementById("numRonda").textContent = rondaActual;
-      document.getElementById("cntCorrectas").textContent = totalCorrectas;
-      document.getElementById("cntFallidas").textContent = totalFallidas;
-      document.getElementById("cntRestantes").textContent = contarPendientesRonda();
-    }
+  historialRonda.push({
+    pregunta: siguiente,
+    respondida: false,
+    elegida: null,
+    repasar: false
+  });
 
-    function encolarSiguienteRonda(pregunta, motivo) {
-      if (!siguienteRondaCola.some(item => item.id === pregunta.id)) {
-        siguienteRondaCola.push(pregunta);
-      }
-      if (rondaActual === 1) {
-        const existente = preguntasSegundaRonda.find(item => item.id === pregunta.id);
-        if (!existente) {
-          preguntasSegundaRonda.push({ ...pregunta, motivo });
-        } else if (motivo.includes("Fallida") && !existente.motivo.includes("Fallida")) {
-          existente.motivo = "Fallida + Marcada";
-        }
-      }
-    }
+  indiceHistorial = historialRonda.length - 1;
+  renderizarPreguntaActual();
+}
 
-    function quitarDeSiguienteRondaSiSoloMarcada(preguntaId) {
-      const idxSeg = preguntasSegundaRonda.findIndex(item => item.id === preguntaId);
-      if (idxSeg !== -1 && preguntasSegundaRonda[idxSeg].motivo === "Marcada para repasar") {
-        preguntasSegundaRonda.splice(idxSeg, 1);
-        const idxCola = siguienteRondaCola.findIndex(item => item.id === preguntaId);
-        if (idxCola !== -1) siguienteRondaCola.splice(idxCola, 1);
-      }
-    }
+function irAnterior() {
+  if (indiceHistorial > 0) {
+    indiceHistorial--;
+    renderizarPreguntaActual();
+  }
+}
 
-    function alCambiarCheckboxRepaso() {
-      const chk = document.getElementById("chkRepasar");
-      const lbl = document.getElementById("lblRepasar");
-      const registro = historialRonda[indiceHistorial];
-      if (!chk || !lbl || !registro) return;
+function irSiguiente() {
+  const actual = historialRonda[indiceHistorial];
+  if (!actual) return;
 
-      lbl.classList.toggle("activa", chk.checked);
-      registro.repasar = chk.checked;
+  if (indiceHistorial < historialRonda.length - 1) {
+    indiceHistorial++;
+    renderizarPreguntaActual();
+  } else if (actual.respondida) {
+    cargarSiguienteEnHistorial();
+  }
+}
 
-      if (registro.respondida) {
-        const p = registro.pregunta;
-        const acerto = registro.elegida === p.correcta;
-        if (chk.checked) {
-          encolarSiguienteRonda(p, acerto ? "Marcada para repasar" : "Fallida + Marcada");
-        } else if (acerto) {
-          quitarDeSiguienteRondaSiSoloMarcada(p.id);
-        }
-        renderizarPreguntaActual();
-      }
-    }
+function renderizarPreguntaActual() {
+  actualizarMarcador();
 
-    function cargarSiguienteEnHistorial() {
-      if (colaRonda.length === 0) {
-        if (siguienteRondaCola.length > 0) {
-          rondaActual++;
-          colaRonda = prepararRonda(siguienteRondaCola);
-          siguienteRondaCola = [];
-          historialRonda = [];
-          indiceHistorial = -1;
-        } else {
-          mostrarResumenFinal();
-          return;
-        }
-      }
+  const registro = historialRonda[indiceHistorial];
+  if (!registro) return;
 
-      const siguiente = colaRonda.shift();
-      historialRonda.push({
-        pregunta: siguiente,
-        respondida: false,
-        elegida: null,
-        repasar: false
-      });
-      indiceHistorial = historialRonda.length - 1;
-      renderizarPreguntaActual();
-    }
+  const p = registro.pregunta;
+  const zona = document.getElementById("zonaTest");
+  const pendientes = contarPendientesRonda();
+  const esRevision = indiceHistorial < historialRonda.length - 1;
 
-    function irAnterior() {
-      if (indiceHistorial > 0) {
-        indiceHistorial--;
-        renderizarPreguntaActual();
+  let opcionesHtml = "";
+
+  p.opciones.forEach((op, j) => {
+    let claseExtra = "";
+    let checkedAttr = "";
+    let disabledAttr = "";
+
+    if (registro.respondida) {
+      disabledAttr = "disabled";
+
+      if (j === registro.elegida) checkedAttr = "checked";
+
+      if (j === p.correcta) {
+        claseExtra = "es-correcta";
+      } else if (j === registro.elegida && registro.elegida !== p.correcta) {
+        claseExtra = "es-incorrecta";
       }
     }
 
-    function irSiguiente() {
-      const actual = historialRonda[indiceHistorial];
-      if (!actual) return;
+    opcionesHtml += `
+      <label class="opcion ${claseExtra}" data-idx="${j}">
+        <input type="radio" name="opcionActual" value="${j}" ${checkedAttr} ${disabledAttr}>
+        <div class="texto-opcion"><strong>${j + 1}.</strong> ${envolverPalabras(op)}</div>
+      </label>
+    `;
+  });
 
-      if (indiceHistorial < historialRonda.length - 1) {
-        indiceHistorial++;
-        renderizarPreguntaActual();
-      } else if (actual.respondida) {
-        cargarSiguienteEnHistorial();
-      }
+  let huecoResponder = "";
+
+  if (!registro.respondida) {
+    huecoResponder = `
+      <button id="btnResponder" onclick="responderPregunta()">Responder</button>
+    `;
+
+  } else if (registro.elegida === p.correcta) {
+    const extraRepaso = registro.repasar
+      ? ` · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`
+      : "";
+
+    huecoResponder = `
+      <div class="feedback ok-box">
+        <strong>✔ Correcto</strong>
+        ${extraRepaso}
+        ${p.explicacion ? `<span class="explicacion">${envolverPalabras(p.explicacion)}</span>` : ""}
+      </div>
+    `;
+
+  } else {
+    huecoResponder = `
+      <div class="feedback ko-box">
+        <strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda.
+        Correcta: <strong>${p.correcta + 1}. ${envolverPalabras(p.opciones[p.correcta])}</strong>
+        ${p.explicacion ? `<span class="explicacion">${envolverPalabras(p.explicacion)}</span>` : ""}
+      </div>
+    `;
+  }
+
+  const deshabilitarAnterior = indiceHistorial <= 0 ? "disabled" : "";
+  const deshabilitarSiguiente = !registro.respondida ? "disabled" : "";
+
+  const etiquetaRevision = esRevision
+    ? `<div><span class="aviso-revision">Revisando pregunta ${indiceHistorial + 1} de ${historialRonda.length}</span></div>`
+    : "";
+
+  zona.innerHTML = `
+    <div class="tarjeta">
+      <div class="cabecera-tarjeta">
+        <span class="meta">Ronda ${rondaActual} · ${pendientes} pendientes</span>
+
+        <label class="etiqueta-repaso ${registro.repasar ? "activa" : ""}" id="lblRepasar" title="Repetir en la siguiente ronda aunque la aciertes">
+          <input type="checkbox" id="chkRepasar" ${registro.repasar ? "checked" : ""} onchange="alCambiarCheckboxRepaso()">
+          <span>Repasar en 2.ª ronda</span>
+        </label>
+      </div>
+
+      ${etiquetaRevision}
+
+      <p class="enunciado"><strong>${envolverPalabras(p.enunciado)}</strong></p>
+
+      <div id="listaOpciones">${opcionesHtml}</div>
+
+      ${huecoResponder}
+
+      <div id="avisoSinSeleccion"></div>
+
+      <div class="fila-navegacion">
+        <button type="button" class="secundario btn-flecha" onclick="irAnterior()" ${deshabilitarAnterior}>← Anterior</button>
+        <button type="button" class="btn-flecha" onclick="irSiguiente()" ${deshabilitarSiguiente}>Siguiente →</button>
+      </div>
+    </div>
+  `;
+
+  programarAjustePalabras(zona);
+}
+
+function responderPregunta() {
+  const registro = historialRonda[indiceHistorial];
+
+  if (!registro || registro.respondida) return;
+
+  const marcada = document.querySelector('input[name="opcionActual"]:checked');
+  const aviso = document.getElementById("avisoSinSeleccion");
+
+  if (!marcada) {
+    if (aviso) {
+      aviso.innerHTML = `<div class="feedback ko-box">Selecciona una opción antes de responder.</div>`;
+      programarAjustePalabras(aviso);
+    }
+    return;
+  }
+
+  const p = registro.pregunta;
+  const elegida = Number(marcada.value);
+
+  registro.respondida = true;
+  registro.elegida = elegida;
+
+  if (elegida === p.correcta) {
+    totalCorrectas++;
+
+    if (totalCorrectas % 10 === 0) {
+      lanzarLluviaBilletes();
     }
 
-    function renderizarPreguntaActual() {
-      actualizarMarcador();
-      const registro = historialRonda[indiceHistorial];
-      if (!registro) return;
-
-      const p = registro.pregunta;
-      const zona = document.getElementById("zonaTest");
-      const pendientes = contarPendientesRonda();
-      const esRevision = indiceHistorial < historialRonda.length - 1;
-
-      let opcionesHtml = "";
-      p.opciones.forEach((op, j) => {
-        let claseExtra = "";
-        let checkedAttr = "";
-        let disabledAttr = "";
-
-        if (registro.respondida) {
-          disabledAttr = "disabled";
-          if (j === registro.elegida) checkedAttr = "checked";
-          if (j === p.correcta) {
-            claseExtra = "es-correcta";
-          } else if (j === registro.elegida && registro.elegida !== p.correcta) {
-            claseExtra = "es-incorrecta";
-          }
-        }
-
-        opcionesHtml += `
-          <label class="opcion ${claseExtra}" data-idx="${j}">
-            <input type="radio" name="opcionActual" value="${j}" ${checkedAttr} ${disabledAttr}>
-            <div class="texto-opcion"><strong>${j + 1}.</strong> ${envolverPalabras(op)}</div>
-          </label>
-        `;
-      });
-
-      let huecoResponder = "";
-      if (!registro.respondida) {
-        huecoResponder = `<button id="btnResponder" onclick="responderPregunta()">Responder</button>`;
-      } else if (registro.elegida === p.correcta) {
-        const extraRepaso = registro.repasar
-          ? ` · <span class="warn">También volverá en la siguiente ronda por estar marcada.</span>`
-          : "";
-        huecoResponder = `<div class="feedback ok-box"><strong>✔ Correcto</strong>${extraRepaso}${p.explicacion ? `<span class="explicacion">${envolverPalabras(p.explicacion)}</span>` : ""}</div>`;
-      } else {
-        huecoResponder = `<div class="feedback ko-box"><strong>✘ Incorrecto</strong> — Volverá en la siguiente ronda. Correcta: <strong>${p.correcta + 1}. ${envolverPalabras(p.opciones[p.correcta])}</strong>${p.explicacion ? `<span class="explicacion">${envolverPalabras(p.explicacion)}</span>` : ""}</div>`;
-      }
-
-      const deshabilitarAnterior = indiceHistorial <= 0 ? "disabled" : "";
-      const deshabilitarSiguiente = !registro.respondida ? "disabled" : "";
-      const etiquetaRevision = esRevision
-        ? `<div><span class="aviso-revision">Revisando pregunta ${indiceHistorial + 1} de ${historialRonda.length}</span></div>`
-        : "";
-
-      zona.innerHTML = `
-        <div class="tarjeta">
-          <div class="cabecera-tarjeta">
-            <span class="meta">Ronda ${rondaActual} · ${pendientes} pendientes</span>
-            <label class="etiqueta-repaso ${registro.repasar ? "activa" : ""}" id="lblRepasar" title="Repetir en la siguiente ronda aunque la aciertes">
-              <input type="checkbox" id="chkRepasar" ${registro.repasar ? "checked" : ""} onchange="alCambiarCheckboxRepaso()">
-              <span>Repasar en 2.ª ronda</span>
-            </label>
-          </div>
-          ${etiquetaRevision}
-          <p class="enunciado"><strong>${envolverPalabras(p.enunciado)}</strong></p>
-          <div id="listaOpciones">${opcionesHtml}</div>
-          ${huecoResponder}
-          <div id="avisoSinSeleccion"></div>
-          <div class="fila-navegacion">
-            <button type="button" class="secundario btn-flecha" onclick="irAnterior()" ${deshabilitarAnterior}>← Anterior</button>
-            <button type="button" class="btn-flecha" onclick="irSiguiente()" ${deshabilitarSiguiente}>Siguiente →</button>
-          </div>
-        </div>
-      `;
-
-      programarAjustePalabras(zona);
+    if (!acertadasFinal.some(item => item.id === p.id)) {
+      acertadasFinal.push(p);
     }
 
-    function responderPregunta() {
-      const registro = historialRonda[indiceHistorial];
-      if (!registro || registro.respondida) return;
-
-      const marcada = document.querySelector('input[name="opcionActual"]:checked');
-      const aviso = document.getElementById("avisoSinSeleccion");
-
-      if (!marcada) {
-        if (aviso) {
-          aviso.innerHTML = `<div class="feedback ko-box">Selecciona una opción antes de responder.</div>`;
-          programarAjustePalabras(aviso);
-        }
-        return;
-      }
-
-      const p = registro.pregunta;
-      const elegida = Number(marcada.value);
-      registro.respondida = true;
-      registro.elegida = elegida;
-
-      if (elegida === p.correcta) {
-        totalCorrectas++;
-        if (totalCorrectas % 10 === 0) {
-          lanzarLluviaBilletes();
-        }
-        if (!acertadasFinal.some(item => item.id === p.id)) {
-          acertadasFinal.push(p);
-        }
-        if (registro.repasar) {
-          encolarSiguienteRonda(p, "Marcada para repasar");
-        }
-      } else {
-        totalFallidas++;
-        encolarSiguienteRonda(p, registro.repasar ? "Fallida + Marcada" : "Fallida");
-      }
-
-      renderizarPreguntaActual();
+    if (registro.repasar) {
+      encolarSiguienteRonda(p, "Marcada para repasar");
     }
 
-    function generarTextoSegundaRonda() {
-      const fecha = new Date().toLocaleString("es-ES");
-      let lineas = [
-        "PREGUNTAS CONTESTADAS EN LA SEGUNDA RONDA",
-        `Fecha: ${fecha}`,
-        `Total en 2.ª ronda: ${preguntasSegundaRonda.length}`,
-        "==========================================",
-        ""
-      ];
+  } else {
+    totalFallidas++;
+    encolarSiguienteRonda(p, registro.repasar ? "Fallida + Marcada" : "Fallida");
+  }
 
-      if (preguntasSegundaRonda.length === 0) {
-        lineas.push("No hubo preguntas en la segunda ronda (acertaste todas en la primera y no marcaste ninguna).");
-      } else {
-        preguntasSegundaRonda.forEach((p, idx) => {
-          const respuestaCorrecta = p.opciones[p.correcta];
-          lineas.push(`${idx + 1}. ${p.enunciado}`);
-          lineas.push(`   Respuesta correcta: ${respuestaCorrecta}`);
-          if (p.motivo) {
-            lineas.push(`   Motivo: ${p.motivo}`);
-          }
-          lineas.push("");
-        });
+  renderizarPreguntaActual();
+}
+
+function generarTextoSegundaRonda() {
+  const fecha = new Date().toLocaleString("es-ES");
+
+  let lineas = [
+    "PREGUNTAS CONTESTADAS EN LA SEGUNDA RONDA",
+    `Fecha: ${fecha}`,
+    `Total en 2.ª ronda: ${preguntasSegundaRonda.length}`,
+    "==========================================",
+    ""
+  ];
+
+  if (preguntasSegundaRonda.length === 0) {
+    lineas.push("No hubo preguntas en la segunda ronda (acertaste todas en la primera y no marcaste ninguna).");
+
+  } else {
+    preguntasSegundaRonda.forEach((p, idx) => {
+      const respuestaCorrecta = p.opciones[p.correcta];
+
+      lineas.push(`${idx + 1}. ${p.enunciado}`);
+      lineas.push(`   Respuesta correcta: ${respuestaCorrecta}`);
+
+      if (p.motivo) {
+        lineas.push(`   Motivo: ${p.motivo}`);
       }
 
-      return lineas.join("\n");
-    }
-
-    function descargarTxtSegundaRonda() {
-      const contenido = generarTextoSegundaRonda();
-      const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const enlace = document.createElement("a");
-      enlace.href = url;
-      enlace.download = "preguntas-segunda-ronda.txt";
-      document.body.appendChild(enlace);
-      enlace.click();
-      document.body.removeChild(enlace);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function mostrarResumenFinal() {
-      document.getElementById("cntRestantes").textContent = "0";
-      const zona = document.getElementById("zonaTest");
-
-      if (!descargaRealizada) {
-        descargaRealizada = true;
-        descargarTxtSegundaRonda();
+      if (p.explicacion) {
+        lineas.push(`   💡 ${p.explicacion}`);
       }
 
-      let itemsSegunda = preguntasSegundaRonda.length > 0
-        ? preguntasSegundaRonda.map(p => `<li><strong>${envolverPalabras(p.enunciado)}</strong> — ${envolverPalabras(p.opciones[p.correcta])} <em>(${escapeHtml(p.motivo)})</em></li>`).join("")
-        : `<li>Ninguna pregunta pasó a la segunda ronda.</li>`;
+      lineas.push("");
+    });
+  }
 
-      let itemsCorrectos = acertadasFinal
-        .map(p => `<li><strong>${envolverPalabras(p.enunciado)}</strong> — ${envolverPalabras(p.opciones[p.correcta])}</li>`)
-        .join("");
+  return lineas.join("\n");
+}
 
-      zona.innerHTML = `
-        <div class="tarjeta">
-          <h2 style="margin-top:0; font-size:30px;">¡Has completado todas las preguntas!</h2>
-          <p>
-            Correctas: <span class="ok">${totalCorrectas}</span> ·
-            Fallidas: <span class="ko">${totalFallidas}</span>
-          </p>
-          <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a;">
-            Se ha generado el archivo <strong>preguntas-segunda-ronda.txt</strong> con las preguntas de la segunda ronda.
-          </p>
-          <button type="button" class="secundario" onclick="descargarTxtSegundaRonda()">Descargar preguntas-segunda-ronda.txt</button>
+function descargarTxtSegundaRonda() {
+  const contenido = generarTextoSegundaRonda();
+  const blob = new Blob([contenido], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const enlace = document.createElement("a");
 
-          <h3 style="font-size:24px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
-          <ul class="lista-final">${itemsSegunda}</ul>
+  enlace.href = url;
+  enlace.download = "preguntas-segunda-ronda.txt";
 
-          <h3 style="font-size:24px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
-          <ul class="lista-final">${itemsCorrectos}</ul>
-          <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
-        </div>
-      `;
+  document.body.appendChild(enlace);
+  enlace.click();
+  document.body.removeChild(enlace);
 
-      programarAjustePalabras(zona);
-    }
-  </script>
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function mostrarResumenFinal() {
+  document.getElementById("cntRestantes").textContent = "0";
+
+  const zona = document.getElementById("zonaTest");
+
+  if (!descargaRealizada) {
+    descargaRealizada = true;
+    descargarTxtSegundaRonda();
+  }
+
+  let itemsSegunda = preguntasSegundaRonda.length > 0
+    ? preguntasSegundaRonda.map(p =>
+        `<li><strong>${envolverPalabras(p.enunciado)}</strong> — ${envolverPalabras(p.opciones[p.correcta])} <em>(${escapeHtml(p.motivo)})</em></li>`
+      ).join("")
+    : `<li>Ninguna pregunta pasó a la segunda ronda.</li>`;
+
+  let itemsCorrectos = acertadasFinal
+    .map(p =>
+      `<li><strong>${envolverPalabras(p.enunciado)}</strong> — ${envolverPalabras(p.opciones[p.correcta])}</li>`
+    )
+    .join("");
+
+  zona.innerHTML = `
+    <div class="tarjeta">
+      <h2 style="margin-top:0; font-size:30px;">¡Has completado todas las preguntas!</h2>
+
+      <p>
+        Correctas: <span class="ok">${totalCorrectas}</span> ·
+        Fallidas: <span class="ko">${totalFallidas}</span>
+      </p>
+
+      <p style="background:#eff6ff; padding:14px 16px; border-radius:10px; color:#1e3a8a;">
+        Se ha generado el archivo <strong>preguntas-segunda-ronda.txt</strong> con las preguntas de la segunda ronda.
+      </p>
+
+      <button type="button" class="secundario" onclick="descargarTxtSegundaRonda()">Descargar preguntas-segunda-ronda.txt</button>
+
+      <h3 style="font-size:24px; margin-top:24px;">Preguntas de la 2.ª ronda (${preguntasSegundaRonda.length}):</h3>
+
+      <ul class="lista-final">${itemsSegunda}</ul>
+
+      <h3 style="font-size:24px;">Preguntas acertadas (${acertadasFinal.length}):</h3>
+
+      <ul class="lista-final">${itemsCorrectos}</ul>
+
+      <button type="button" onclick="iniciarJuego()">Repetir test desde el principio</button>
+    </div>
+  `;
+
+  programarAjustePalabras(zona);
+}
+</script>
+
 </body>
 </html>
+```
